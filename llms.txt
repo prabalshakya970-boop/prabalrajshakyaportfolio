@@ -15,6 +15,11 @@ This site is a personal portfolio and blog. Guides are written by Prabal Raj Sha
 
 ## Blog posts
 
+- [YouTube SEO: How to Rank Videos and Get Recommended](https://www.prabalrajshakya.com.np/blog/youtube-seo/): YouTube SEO explained: titles, descriptions, captions, thumbnails and chapters, how it differs from Google SEO, with a checklist and a 30-day plan.
+- [Ecommerce SEO: Product Pages, Category Pages and Filters That Actually Rank](https://www.prabalrajshakya.com.np/blog/ecommerce-seo/): Ecommerce SEO explained: product pages, category structure, duplicate filter pages, schema and reviews, with a checklist and a 60-day plan.
+- [Local SEO: How to Rank for "Near Me" Searches in Kathmandu and Beyond](https://www.prabalrajshakya.com.np/blog/local-seo/): Local SEO explained for Nepali businesses: Google Business Profile, reviews, listings and local pages, with a checklist and a 60-day plan.
+- [Technical SEO: How to Make Your Site Easy to Crawl, Index and Load](https://www.prabalrajshakya.com.np/blog/technical-seo/): Technical SEO explained for non-developers: crawling, indexing, site speed, redirects and structured data, with a checklist and a 30-day plan.
+- [Off-Page SEO Explained: What Builds Authority Beyond Your Website](https://www.prabalrajshakya.com.np/blog/off-page-seo/): Off-page SEO explained: how backlinks, brand mentions, reviews and digital PR build trust, how it differs from on-page SEO, and a safe plan to start.
 - [On-Page SEO: What to Fix on a Page Before You Chase Links](https://www.prabalrajshakya.com.np/blog/on-page-seo/): On-page SEO explained with a clear checklist: titles, headings, content, internal links and images, plus how it differs from off-page and technical SEO.
 - [What Is the 3-3-3 Rule in Marketing?](https://www.prabalrajshakya.com.np/blog/what-is-the-3-3-3-rule-in-marketing/): The 3-3-3 rule in marketing uses three content types, three distribution channels, and three buyer journey stages to build a simple growth framework.
 - [Is SEO Dead With AI? What Actually Changes in 2026](https://www.prabalrajshakya.com.np/blog/is-seo-dead-with-ai/): Is SEO dead with AI? No, but the tactics that earn visibility changed. Here's the direct answer: what AI Overviews changed, what to drop, and what still ranks in 2026.

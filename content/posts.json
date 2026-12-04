@@ -182,12 +182,12 @@
     ],
     "authorTitle": "Digital Marketing Specialist",
     "readTime": "7 min read",
-    "status": "scheduled",
-    "publishDate": null,
-    "scheduledDate": "2026-11-27T02:30:00.000Z",
+    "status": "published",
+    "publishDate": "2026-12-04T05:50:04.000Z",
+    "scheduledDate": null,
     "url": "/blog/off-page-seo/",
     "createdAt": "2026-11-24T10:09:20.000Z",
-    "updatedAt": "2026-11-24T10:15:44.000Z"
+    "updatedAt": "2026-12-04T05:50:04.000Z"
   },
   {
     "slug": "technical-seo",
@@ -250,12 +250,12 @@
     ],
     "authorTitle": "Digital Marketing Specialist",
     "readTime": "7 min read",
-    "status": "scheduled",
-    "publishDate": null,
-    "scheduledDate": "2026-12-01T02:30:00.000Z",
+    "status": "published",
+    "publishDate": "2026-12-04T05:51:04.000Z",
+    "scheduledDate": null,
     "url": "/blog/technical-seo/",
     "createdAt": "2026-11-24T10:09:20.000Z",
-    "updatedAt": "2026-11-24T10:15:44.000Z"
+    "updatedAt": "2026-12-04T05:51:04.000Z"
   },
   {
     "slug": "local-seo",
@@ -311,12 +311,12 @@
     ],
     "authorTitle": "Digital Marketing Specialist",
     "readTime": "6 min read",
-    "status": "scheduled",
-    "publishDate": null,
-    "scheduledDate": "2026-12-04T02:30:00.000Z",
+    "status": "published",
+    "publishDate": "2026-12-04T05:52:04.000Z",
+    "scheduledDate": null,
     "url": "/blog/local-seo/",
     "createdAt": "2026-11-24T10:09:20.000Z",
-    "updatedAt": "2026-11-24T10:15:44.000Z"
+    "updatedAt": "2026-12-04T05:52:04.000Z"
   },
   {
     "slug": "ecommerce-seo",
@@ -375,12 +375,12 @@
     ],
     "authorTitle": "Digital Marketing Specialist",
     "readTime": "7 min read",
-    "status": "scheduled",
-    "publishDate": null,
-    "scheduledDate": "2026-12-08T02:30:00.000Z",
+    "status": "published",
+    "publishDate": "2026-12-04T05:53:04.000Z",
+    "scheduledDate": null,
     "url": "/blog/ecommerce-seo/",
     "createdAt": "2026-11-24T10:09:20.000Z",
-    "updatedAt": "2026-11-24T10:15:44.000Z"
+    "updatedAt": "2026-12-04T05:53:04.000Z"
   },
   {
     "slug": "youtube-seo",
@@ -436,11 +436,11 @@
     ],
     "authorTitle": "Digital Marketing Specialist",
     "readTime": "6 min read",
-    "status": "scheduled",
-    "publishDate": null,
-    "scheduledDate": "2026-12-11T02:30:00.000Z",
+    "status": "published",
+    "publishDate": "2026-12-04T05:54:04.000Z",
+    "scheduledDate": null,
     "url": "/blog/youtube-seo/",
     "createdAt": "2026-11-24T10:09:20.000Z",
-    "updatedAt": "2026-11-24T10:15:44.000Z"
+    "updatedAt": "2026-12-04T05:54:04.000Z"
   }
 ]

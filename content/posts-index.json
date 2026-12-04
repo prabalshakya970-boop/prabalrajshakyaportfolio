@@ -1,5 +1,83 @@
 [
   {
+    "slug": "youtube-seo",
+    "title": "YouTube SEO: How to Rank Videos and Get Recommended",
+    "excerpt": "YouTube SEO explained: titles, descriptions, captions, thumbnails and chapters, how it differs from Google SEO, with a checklist and a 30-day plan.",
+    "coverImage": "/blog-media/youtube-seo/cover.webp",
+    "category": "SEO Guides",
+    "tags": [
+      "seo",
+      "youtube seo",
+      "video"
+    ],
+    "author": "Prabal Raj Shakya",
+    "publishDate": "2026-12-04T05:54:04.000Z",
+    "readTime": "6 min read",
+    "url": "/blog/youtube-seo/"
+  },
+  {
+    "slug": "ecommerce-seo",
+    "title": "Ecommerce SEO: Product Pages, Category Pages and Filters That Actually Rank",
+    "excerpt": "Ecommerce SEO explained: product pages, category structure, duplicate filter pages, schema and reviews, with a checklist and a 60-day plan.",
+    "coverImage": "/blog-media/ecommerce-seo/cover.webp",
+    "category": "SEO Guides",
+    "tags": [
+      "seo",
+      "ecommerce seo"
+    ],
+    "author": "Prabal Raj Shakya",
+    "publishDate": "2026-12-04T05:53:04.000Z",
+    "readTime": "7 min read",
+    "url": "/blog/ecommerce-seo/"
+  },
+  {
+    "slug": "local-seo",
+    "title": "Local SEO: How to Rank for \"Near Me\" Searches in Kathmandu and Beyond",
+    "excerpt": "Local SEO explained for Nepali businesses: Google Business Profile, reviews, listings and local pages, with a checklist and a 60-day plan.",
+    "coverImage": "/blog-media/local-seo/cover.webp",
+    "category": "SEO Guides",
+    "tags": [
+      "seo",
+      "local seo",
+      "nepal"
+    ],
+    "author": "Prabal Raj Shakya",
+    "publishDate": "2026-12-04T05:52:04.000Z",
+    "readTime": "6 min read",
+    "url": "/blog/local-seo/"
+  },
+  {
+    "slug": "technical-seo",
+    "title": "Technical SEO: How to Make Your Site Easy to Crawl, Index and Load",
+    "excerpt": "Technical SEO explained for non-developers: crawling, indexing, site speed, redirects and structured data, with a checklist and a 30-day plan.",
+    "coverImage": "/blog-media/technical-seo/cover.webp",
+    "category": "SEO Guides",
+    "tags": [
+      "seo",
+      "technical seo"
+    ],
+    "author": "Prabal Raj Shakya",
+    "publishDate": "2026-12-04T05:51:04.000Z",
+    "readTime": "7 min read",
+    "url": "/blog/technical-seo/"
+  },
+  {
+    "slug": "off-page-seo",
+    "title": "Off-Page SEO Explained: What Builds Authority Beyond Your Website",
+    "excerpt": "Off-page SEO explained: how backlinks, brand mentions, reviews and digital PR build trust, how it differs from on-page SEO, and a safe plan to start.",
+    "coverImage": "/blog-media/off-page-seo/cover.webp",
+    "category": "SEO Guides",
+    "tags": [
+      "seo",
+      "off-page seo",
+      "backlinks"
+    ],
+    "author": "Prabal Raj Shakya",
+    "publishDate": "2026-12-04T05:50:04.000Z",
+    "readTime": "7 min read",
+    "url": "/blog/off-page-seo/"
+  },
+  {
     "slug": "on-page-seo",
     "title": "On-Page SEO: What to Fix on a Page Before You Chase Links",
     "excerpt": "On-page SEO explained with a clear checklist: titles, headings, content, internal links and images, plus how it differs from off-page and technical SEO.",

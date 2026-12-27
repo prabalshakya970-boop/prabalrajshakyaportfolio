@@ -25,11 +25,13 @@ module.exports = async (req, res) => {
       rawFiles[path] = content;
       Object.assign(values, extractFields(content, fields));
     }
-    const fields = FIELDS.map(({ id, label, type, page, group }) => ({ id, label, type, page, group }));
-    const imageFields = IMAGE_FIELDS.map(({ id, label, group, path }) => ({
+    const fields = FIELDS.map(({ id, label, type, file, page, group }) => ({ id, label, type, file, page, group }));
+    const imageFields = IMAGE_FIELDS.map(({ id, label, group, path, webp }) => ({
       id,
       label,
       group,
+      path,
+      webp: !!webp,
       url: `${SITE_ORIGIN}/${path}?t=${Date.now()}`,
     }));
     res.status(200).json({ values, fields, imageFields, siteOrigin: SITE_ORIGIN, rawFiles });

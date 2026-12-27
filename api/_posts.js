@@ -1,6 +1,6 @@
 const { getFile, putFile } = require('./_github');
+const { load, save } = require('./_store');
 
-const POSTS_PATH = 'content/posts.json';
 const INDEX_PATH = 'content/posts-index.json';
 const SITE_ORIGIN = 'https://www.prabalrajshakya.com.np';
 
@@ -21,20 +21,40 @@ function estimateReadTime(html) {
   return minutes + ' min read';
 }
 
+// `sha` is an opaque version token from _store.js; pass it back to saveAllPosts.
 async function loadAllPosts() {
-  try {
-    const { content, sha } = await getFile(POSTS_PATH);
-    return { posts: JSON.parse(content || '[]'), sha };
-  } catch (err) {
-    if (err.status === 404) return { posts: [], sha: null };
-    throw err;
-  }
+  const { items, version } = await load('posts');
+  return { posts: items, sha: version };
 }
 
-async function saveAllPosts(posts, sha, message) {
-  const content = JSON.stringify(posts, null, 2) + '\n';
-  const result = await putFile(POSTS_PATH, content, sha || undefined, message);
-  return result.content.sha;
+const saveAllPosts = (posts, sha, message) => save('posts', posts, sha, message);
+
+// Images are root-relative repo paths or absolute Supabase Storage URLs.
+function absoluteUrl(path) {
+  return /^https?:\/\//i.test(path) ? path : SITE_ORIGIN + path;
+}
+
+// FAQ schema must match the visible questions, so it is always read from the
+// article's own FAQ blocks instead of being typed a second time.
+function faqFromBody(html) {
+  const text = (s) =>
+    s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const items = [];
+  const re = /<div class="faq-item">\s*<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)<\/div>/g;
+  let m;
+  while ((m = re.exec(html || ''))) {
+    const item = { q: text(m[1]), a: text(m[2]) };
+    if (item.q && item.a) items.push(item);
+  }
+  return items.length ? items : undefined;
+}
+
+function cleanSources(list) {
+  const out = (Array.isArray(list) ? list : [])
+    .map((s) => ({ t: String((s && s.t) || '').trim(), u: String((s && s.u) || '').trim() }))
+    .filter((s) => s.t && /^https?:\/\/\S+$/i.test(s.u));
+  return out.length ? out : undefined;
 }
 
 function buildPublicIndex(posts) {
@@ -69,11 +89,13 @@ async function savePublicIndex(posts) {
 }
 
 module.exports = {
-  POSTS_PATH,
   INDEX_PATH,
   SITE_ORIGIN,
+  absoluteUrl,
   slugify,
   estimateReadTime,
+  faqFromBody,
+  cleanSources,
   loadAllPosts,
   saveAllPosts,
   buildPublicIndex,

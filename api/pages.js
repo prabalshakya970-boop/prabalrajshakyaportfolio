@@ -1,6 +1,6 @@
 // Consolidated into one file (instead of one file per operation) to stay under
 // Vercel Hobby's 12-serverless-function-per-deployment limit. Routed by
-// ?op=list|save|delete|upload-hero (GET for list, POST for the rest).
+// ?op=list|save|delete (GET for list, POST for the rest).
 const { isAuthenticated } = require('./_auth');
 const { putFile, deleteFile, getSha } = require('./_github');
 const { slugify } = require('./_posts');
@@ -11,6 +11,12 @@ const { regenerateDerivedFiles } = require('./_regenerate');
 async function handleList(req, res) {
   const { pages } = await loadAllPages();
   res.status(200).json({ pages });
+}
+
+async function removePage(page) {
+  const pagePath = `${page.slug}/index.html`;
+  const sha = await getSha(pagePath);
+  if (sha) await deleteFile(pagePath, sha, `Remove page: ${page.title}`);
 }
 
 async function handleSave(req, res) {
@@ -66,7 +72,7 @@ async function handleSave(req, res) {
     metaDescription: page.metaDescription || '',
     eyebrow: page.eyebrow || '',
     lead: page.lead || '',
-    heroImage: page.heroImage || (existing && existing.heroImage) || '',
+    heroImage: page.heroImage || '',
     body: page.body || '',
     ctaHeading: page.ctaHeading || '',
     ctaSubtext: page.ctaSubtext || '',
@@ -88,6 +94,8 @@ async function handleSave(req, res) {
     const pageSha = await getSha(pagePath);
     await putFile(pagePath, renderStandalonePage(nextPage), pageSha || undefined, `Publish page: ${nextPage.title}`);
   }
+
+  if (existing && existing.status === 'published' && status === 'draft') await removePage(nextPage);
 
   await regenerateDerivedFiles();
 
@@ -113,46 +121,11 @@ async function handleDelete(req, res) {
   const [removed] = pages.splice(idx, 1);
   await saveAllPages(pages, sha, `Delete page: ${removed.title}`);
 
-  const pagePath = `${slug}/index.html`;
-  const pageSha = await getSha(pagePath);
-  if (pageSha) await deleteFile(pagePath, pageSha, `Remove page: ${removed.title}`);
+  await removePage(removed);
 
   await regenerateDerivedFiles();
 
   res.status(200).json({ ok: true });
-}
-
-async function handleUploadHero(req, res) {
-  const MAX_BYTES = 4 * 1024 * 1024;
-  const EXT_BY_MIME = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
-
-  const { slug: rawSlug, dataUrl } = req.body || {};
-  const slug = slugify(rawSlug || '');
-  if (!slug) {
-    res.status(400).json({ error: 'A valid page slug is required before uploading a hero image.' });
-    return;
-  }
-  if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:')) {
-    res.status(400).json({ error: 'No image data received.' });
-    return;
-  }
-  const match = dataUrl.match(/^data:([^;]+);base64,(.+)$/);
-  if (!match) {
-    res.status(400).json({ error: 'Invalid image data.' });
-    return;
-  }
-  const ext = EXT_BY_MIME[match[1]] || 'jpg';
-  const base64Data = match[2];
-  const approxBytes = Math.ceil((base64Data.length * 3) / 4);
-  if (approxBytes > MAX_BYTES) {
-    res.status(400).json({ error: 'Image is too large. Please use a file under 4MB.' });
-    return;
-  }
-
-  const path = `page-media/${slug}/hero.${ext}`;
-  const sha = await getSha(path);
-  await putFile(path, base64Data, sha || undefined, `Upload hero image for page: ${slug}`, 'base64');
-  res.status(200).json({ ok: true, path: `/${path}` });
 }
 
 module.exports = async (req, res) => {
@@ -168,7 +141,6 @@ module.exports = async (req, res) => {
     if (req.method === 'GET' && op === 'list') return await handleList(req, res);
     if (req.method === 'POST' && op === 'save') return await handleSave(req, res);
     if (req.method === 'POST' && op === 'delete') return await handleDelete(req, res);
-    if (req.method === 'POST' && op === 'upload-hero') return await handleUploadHero(req, res);
     res.status(400).json({ error: 'Unknown operation.' });
   } catch (err) {
     res.status(500).json({ error: err.message || 'Request failed.' });

@@ -1,9 +1,9 @@
 // Consolidated into one file (instead of one file per operation) to stay under
 // Vercel Hobby's 12-serverless-function-per-deployment limit. Routed by
-// ?op=list|save|delete|bulk|upload-cover (GET for list, POST for the rest).
+// ?op=list|save|delete|bulk (GET for list, POST for the rest).
 const { isAuthenticated } = require('./_auth');
 const { putFile, deleteFile, getSha } = require('./_github');
-const { loadAllPosts, saveAllPosts, slugify, estimateReadTime } = require('./_posts');
+const { loadAllPosts, saveAllPosts, slugify, estimateReadTime, faqFromBody, cleanSources } = require('./_posts');
 const { renderPostPage } = require('./_post-template');
 const { regenerateDerivedFiles } = require('./_regenerate');
 const { rerenderDependents } = require('./_relink');
@@ -11,6 +11,12 @@ const { rerenderDependents } = require('./_relink');
 async function handleList(req, res) {
   const { posts } = await loadAllPosts();
   res.status(200).json({ posts });
+}
+
+async function removePostPage(post) {
+  const pagePath = `blog/${post.slug}/index.html`;
+  const sha = await getSha(pagePath);
+  if (sha) await deleteFile(pagePath, sha, `Remove post page: ${post.title}`);
 }
 
 async function handleSave(req, res) {
@@ -24,8 +30,8 @@ async function handleSave(req, res) {
     res.status(400).json({ error: 'Invalid action.' });
     return;
   }
-  if (action === 'schedule' && !scheduledDate) {
-    res.status(400).json({ error: 'A scheduled date is required.' });
+  if (action === 'schedule' && Number.isNaN(Date.parse(scheduledDate))) {
+    res.status(400).json({ error: 'A valid scheduled date is required.' });
     return;
   }
 
@@ -47,6 +53,10 @@ async function handleSave(req, res) {
     res.status(400).json({ error: 'A post with this URL slug already exists.' });
     return;
   }
+  if (isUpdate && posts[existingIndex].external) {
+    res.status(400).json({ error: 'This post is hand-built. Edit it under "Article" in the menu instead.' });
+    return;
+  }
   if (isUpdate && slug !== originalSlug) {
     res.status(400).json({ error: 'The URL slug cannot be changed after a post is first saved.' });
     return;
@@ -62,18 +72,19 @@ async function handleSave(req, res) {
     metaTitle: post.metaTitle || post.title.trim(),
     metaDescription: post.metaDescription || post.excerpt || '',
     excerpt: post.excerpt || '',
-    coverImage: post.coverImage || (existing && existing.coverImage) || '',
+    coverImage: (post.coverImage === undefined ? existing && existing.coverImage : post.coverImage) || '',
     category: post.category || '',
     tags: Array.isArray(post.tags) ? post.tags : [],
     author: post.author || 'Prabal Raj Shakya',
     body: post.body || '',
-    faq: post.faq || (existing && existing.faq) || undefined,
-    sources: post.sources || (existing && existing.sources) || undefined,
-    coverAlt: post.coverAlt || (existing && existing.coverAlt) || undefined,
-    readTime: post.readTime || estimateReadTime(post.body),
+    faq: faqFromBody(post.body),
+    sources: post.sources === undefined ? existing && existing.sources || undefined : cleanSources(post.sources),
+    coverAlt: (post.coverAlt === undefined ? existing && existing.coverAlt : String(post.coverAlt).trim()) || undefined,
+    authorTitle: post.authorTitle || (existing && existing.authorTitle) || undefined,
+    readTime: estimateReadTime(post.body),
     status,
     publishDate: status === 'published' ? (existing && existing.publishDate) || now : (existing && existing.publishDate) || null,
-    scheduledDate: status === 'scheduled' ? scheduledDate : null,
+    scheduledDate: status === 'scheduled' ? new Date(scheduledDate).toISOString() : null,
     url: `/blog/${slug}/`,
     createdAt: (existing && existing.createdAt) || now,
     updatedAt: now,
@@ -85,7 +96,7 @@ async function handleSave(req, res) {
     posts.push(nextPost);
   }
 
-  const newSha = await saveAllPosts(posts, sha, `${isUpdate ? 'Update' : 'Create'} post: ${nextPost.title}`);
+  await saveAllPosts(posts, sha, `${isUpdate ? 'Update' : 'Create'} post: ${nextPost.title}`);
 
   if (status === 'published') {
     const pagePath = `blog/${slug}/index.html`;
@@ -94,11 +105,12 @@ async function handleSave(req, res) {
   }
 
   const wasLive = existing && existing.status === 'published';
+  if (wasLive && status !== 'published') await removePostPage(nextPost);
   if (status === 'published' || wasLive) await rerenderDependents([slug], posts, [slug]);
 
   await regenerateDerivedFiles();
 
-  res.status(200).json({ ok: true, post: nextPost, sha: newSha });
+  res.status(200).json({ ok: true, post: nextPost });
 }
 
 async function handleDelete(req, res) {
@@ -120,9 +132,7 @@ async function handleDelete(req, res) {
   const [removed] = posts.splice(idx, 1);
   await saveAllPosts(posts, sha, `Delete post: ${removed.title}`);
 
-  const pagePath = `blog/${slug}/index.html`;
-  const pageSha = await getSha(pagePath);
-  if (pageSha) await deleteFile(pagePath, pageSha, `Remove post page: ${removed.title}`);
+  await removePostPage(removed);
 
   await regenerateDerivedFiles();
 
@@ -151,9 +161,7 @@ async function handleBulk(req, res) {
     const removed = targetable;
     await saveAllPosts(remaining, sha, `Bulk delete ${removed.length} post(s)`);
     for (const p of removed) {
-      const pagePath = `blog/${p.slug}/index.html`;
-      const pageSha = await getSha(pagePath);
-      if (pageSha) await deleteFile(pagePath, pageSha, `Remove post page: ${p.title}`);
+      await removePostPage(p);
     }
     await regenerateDerivedFiles();
     res.status(200).json({ ok: true, affected: removed.length });
@@ -183,44 +191,15 @@ async function handleBulk(req, res) {
     }
   }
 
+  if (action === 'unpublish') {
+    for (const p of affected) await removePostPage(p);
+  }
+
   if (affected.length) await rerenderDependents(affected.map((p) => p.slug), posts, affected.filter((p) => p.status === 'published').map((p) => p.slug));
 
   await regenerateDerivedFiles();
 
   res.status(200).json({ ok: true, affected: affected.length });
-}
-
-async function handleUploadCover(req, res) {
-  const MAX_BYTES = 4 * 1024 * 1024;
-  const EXT_BY_MIME = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
-
-  const { slug: rawSlug, dataUrl } = req.body || {};
-  const slug = slugify(rawSlug || '');
-  if (!slug) {
-    res.status(400).json({ error: 'A valid post slug is required before uploading a cover image.' });
-    return;
-  }
-  if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:')) {
-    res.status(400).json({ error: 'No image data received.' });
-    return;
-  }
-  const match = dataUrl.match(/^data:([^;]+);base64,(.+)$/);
-  if (!match) {
-    res.status(400).json({ error: 'Invalid image data.' });
-    return;
-  }
-  const ext = EXT_BY_MIME[match[1]] || 'jpg';
-  const base64Data = match[2];
-  const approxBytes = Math.ceil((base64Data.length * 3) / 4);
-  if (approxBytes > MAX_BYTES) {
-    res.status(400).json({ error: 'Image is too large. Please use a file under 4MB.' });
-    return;
-  }
-
-  const path = `blog-media/${slug}/cover.${ext}`;
-  const sha = await getSha(path);
-  await putFile(path, base64Data, sha || undefined, `Upload cover image for post: ${slug}`, 'base64');
-  res.status(200).json({ ok: true, path: `/${path}` });
 }
 
 module.exports = async (req, res) => {
@@ -237,7 +216,6 @@ module.exports = async (req, res) => {
     if (req.method === 'POST' && op === 'save') return await handleSave(req, res);
     if (req.method === 'POST' && op === 'delete') return await handleDelete(req, res);
     if (req.method === 'POST' && op === 'bulk') return await handleBulk(req, res);
-    if (req.method === 'POST' && op === 'upload-cover') return await handleUploadCover(req, res);
     res.status(400).json({ error: 'Unknown operation.' });
   } catch (err) {
     res.status(500).json({ error: err.message || 'Request failed.' });

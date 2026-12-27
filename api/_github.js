@@ -107,4 +107,45 @@ async function getSha(path) {
   return data.sha;
 }
 
-module.exports = { getFile, putFile, deleteFile, getSha };
+// Throws if the token no longer works. Returns when it expires (ISO), or null if
+// GitHub does not say.
+async function checkAccess() {
+  const { token, owner, name, branch } = config();
+  const res = await fetch(`https://api.github.com/repos/${owner}/${name}/contents/vercel.json?ref=${encodeURIComponent(branch)}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+    },
+  });
+  if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
+  // Sent as "2026-03-01 12:00:00 UTC" (or with a numeric offset).
+  const [day, time, zone] = (res.headers.get('github-authentication-token-expiration') || '').split(' ');
+  const expires = new Date(`${day}T${time}${/^[+-]\d{4}$/.test(zone) ? zone.slice(0, 3) + ':' + zone.slice(3) : 'Z'}`);
+  return Number.isNaN(expires.getTime()) ? null : expires.toISOString();
+}
+
+async function getJson(path) {
+  const { token, owner, name } = config();
+  const res = await fetch(`https://api.github.com/repos/${owner}/${name}/git/${path}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+    },
+  });
+  if (!res.ok) throw new Error(`GitHub GET ${path} failed: ${res.status}`);
+  return res.json();
+}
+
+// Every file on the branch as { path, sha, size }.
+async function listFiles() {
+  const { tree } = await getJson(`trees/${encodeURIComponent(config().branch)}?recursive=1`);
+  return tree.filter((f) => f.type === 'blob');
+}
+
+async function getBlob(sha) {
+  return Buffer.from((await getJson(`blobs/${sha}`)).content, 'base64');
+}
+
+module.exports = { listFiles, getBlob, checkAccess, getFile, putFile, deleteFile, getSha };

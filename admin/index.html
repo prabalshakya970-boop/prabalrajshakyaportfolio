@@ -120,11 +120,6 @@
     border: 1px solid var(--hairline); border-radius: 12px; padding: 16px; margin-bottom: 12px;
     background: var(--surface); position: relative;
   }
-  .repeater-item .remove-item {
-    position: absolute; top: 12px; right: 12px; width: 26px; height: 26px; border-radius: 50%;
-    background: var(--canvas); border: 1px solid var(--hairline); color: #dc2626; font-size: 14px;
-    line-height: 1; display: flex; align-items: center; justify-content: center;
-  }
   .repeater-item .subfield { margin-bottom: 12px; }
   .repeater-item .subfield:last-child { margin-bottom: 0; }
   .add-item-btn {
@@ -187,9 +182,10 @@
   .btn-draft { background: var(--surface); border: 1px solid var(--hairline); color: var(--ink); }
   .btn-publish { background: var(--accent); color: #fff; }
   .btn-delete-post { background: transparent; color: #dc2626; border: 1px solid #fecaca; }
-  .schedule-row { display: flex; gap: 8px; }
-  .schedule-row input { flex: 1; }
-  .schedule-row button { white-space: nowrap; background: var(--surface); border: 1px solid var(--hairline); color: var(--ink); padding: 0 14px; border-radius: 10px; font-weight: 700; font-size: 12px; }
+  .schedule-row { display: flex; flex-direction: column; gap: 8px; }
+  .schedule-row input, .table-size input { width: 100%; box-sizing: border-box; padding: 11px 13px; border: 1px solid var(--hairline); border-radius: 10px; background: var(--canvas); color: var(--ink); font: inherit; font-size: 14px; }
+  .table-size input { margin-top: 6px; }
+  .schedule-row button { white-space: nowrap; background: var(--surface); border: 1px solid var(--hairline); color: var(--ink); padding: 11px 14px; border-radius: 10px; font-weight: 700; font-size: 12px; }
 
   .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,.5); z-index: 40; display: flex; align-items: center; justify-content: center; padding: 20px; }
   .modal-card { background: var(--canvas); border-radius: 16px; padding: 26px; max-width: 380px; width: 100%; }
@@ -199,7 +195,68 @@
   .modal-actions button { padding: 9px 18px; border-radius: 999px; font-weight: 700; font-size: 13px; }
   .modal-cancel { background: var(--surface); border: 1px solid var(--hairline); color: var(--ink); }
   .modal-confirm { background: #dc2626; color: #fff; }
+
+  .repeater-item .item-tools { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; }
+  .repeater-item .item-tools button {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--canvas); border: 1px solid var(--hairline);
+    color: var(--muted); font-size: 13px; line-height: 1; display: flex; align-items: center; justify-content: center;
+  }
+  .repeater-item .item-tools button:disabled { opacity: .35; cursor: default; }
+  .repeater-item .item-tools .remove-item { color: #dc2626; }
+  .icon-row { display: flex; gap: 10px; align-items: center; }
+  .icon-row img { width: 40px; height: 40px; object-fit: contain; border-radius: 8px; border: 1px solid var(--hairline); background: var(--canvas); }
+  .icon-row .file-input-label { margin: 0; white-space: nowrap; text-transform: none; letter-spacing: 0; }
+  .html-box { width: 100%; min-height: 420px; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
+  .setup-notice { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 14px; padding: 16px 20px; margin-bottom: 18px; font-size: 13px; line-height: 1.6; }
+  .setup-notice button { margin-top: 10px; }
+  .setup-notice.warning { background: #fffbeb; border-color: #fcd34d; }
+  .table-size { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .modal-card .check-label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink); margin-bottom: 14px; }
+  .check-label input { width: auto; }
+  .table-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .table-tools button { background: var(--surface); border: 1px solid var(--hairline); color: var(--ink); padding: 10px; border-radius: 10px; font-weight: 600; font-size: 13px; }
+  .table-tools button.danger { color: #dc2626; }
+  .table-tools button:disabled { opacity: .45; }
+  .status-date { display: block; font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .message-card.unread { border-left: 4px solid var(--accent); }
+  .message-card h2 { margin-bottom: 4px; }
+  .message-meta { font-size: 12px; color: var(--muted); margin-bottom: 12px; overflow-wrap: anywhere; }
+  .message-meta a { color: var(--accent); }
+  .message-text { font-size: 14px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 14px; }
+  .richtext-toolbar { position: sticky; top: 0; z-index: 2; background: var(--canvas); padding: 6px 0; }
+  .richtext-box img { max-width: 100%; height: auto; border-radius: 8px; }
+  .richtext-box figure { margin: 16px 0; }
+  .richtext-box figcaption { font-size: 12px; color: var(--muted); }
+  .richtext-box blockquote { margin: 16px 0; padding-left: 14px; border-left: 3px solid var(--accent); color: var(--muted); }
+  .richtext-box table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  .richtext-box th, .richtext-box td { border: 1px solid var(--hairline); padding: 8px; text-align: left; }
+  .richtext-box .faq-item, .richtext-box .takeaways, .richtext-box .cta-box { border: 1px dashed var(--hairline); border-radius: 10px; padding: 8px 14px; margin: 12px 0; }
+  .counter { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+  .counter.over { color: #b45309; font-weight: 700; }
+  .hint { font-size: 12px; color: var(--muted); line-height: 1.6; margin: 8px 0 0; }
+  .modal-card.wide { max-width: 760px; max-height: 88vh; overflow: auto; }
+  .modal-card .field { margin-bottom: 14px; }
+  .modal-ok { background: var(--accent); color: #fff; }
+  .modal-ok:disabled { opacity: .5; }
+  .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+  .media-item { border: 1px solid var(--hairline); border-radius: 12px; background: var(--canvas); padding: 8px; font-size: 11.5px; text-align: left; overflow: hidden; }
+  .media-item img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; background: var(--surface); }
+  .media-item .media-name { display: block; margin: 8px 0 4px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  button.media-item:hover, button.media-item.selected { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(37,99,235,.2); }
+  .media-pick { max-height: 260px; overflow: auto; margin: 12px 0; }
+  .sidebar hr { border: 0; border-top: 1px solid var(--hairline); margin: 12px; }
+  .screen-title { font-size: 20px; margin: 0 0 18px; color: var(--navy); }
+  .tabs { display: flex; gap: 6px; margin-bottom: 18px; border-bottom: 1px solid var(--hairline); }
+  .tabs button { background: none; padding: 10px 14px; font-size: 13px; font-weight: 700; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabs button.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .sidebar .badge { float: right; background: #dc2626; color: #fff; border-radius: 999px; padding: 0 7px; font-size: 11px; line-height: 18px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   @media (max-width: 800px) {
+    .layout { display: block; }
+    .sidebar { width: auto; display: flex; overflow-x: auto; padding: 8px; border-right: 0; border-bottom: 1px solid var(--hairline); }
+    .sidebar hr { display: none; }
+    .sidebar button { width: auto; white-space: nowrap; margin: 0 4px 0 0; }
+    .main { padding: 18px 14px 80px; }
     .editor-grid { grid-template-columns: 1fr; }
   }
 </style>
@@ -223,7 +280,7 @@
     <div class="bar">
       <div>
         <strong>Content Admin</strong>
-        <div class="sub">Edits save straight to the live site.</div>
+        <div class="sub">Published edits go live in a minute or two.</div>
       </div>
       <div class="bar-actions">
         <button class="btn-ghost" id="previewBtn" type="button">Preview</button>
@@ -235,30 +292,38 @@
       <div class="sidebar" id="sidebar"></div>
       <div class="main">
         <div class="main-inner">
+          <div id="setupNotice" class="setup-notice hidden"></div>
+          <div id="healthNotice" class="setup-notice warning hidden" role="alert"></div>
           <div id="loadingMsg" class="loading">Loading content…</div>
           <div id="formGroups"></div>
+          <div id="mediaTabs" class="tabs hidden" role="tablist"></div>
           <div id="imagesPanel" class="hidden"></div>
           <div id="postsPanel" class="hidden"></div>
           <div id="pagesPanel" class="hidden"></div>
+          <div id="casesPanel" class="hidden"></div>
+          <div id="messagesPanel" class="hidden"></div>
+          <div id="mediaPanel" class="hidden"></div>
+          <div id="historyPanel" class="hidden"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="status-banner" id="statusBanner"></div>
+  <div class="status-banner" id="statusBanner" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
   var data = null; // { values, fields, imageFields, siteOrigin, rawFiles }
   var originalValues = {};
   var controllers = {}; // fieldId -> { getValue() }
-  var pages = [];
   var currentPage = null;
 
   var PAGE_URL_PREFIX = {
     'index.html': '',
     'best-seo-expert-in-nepal/index.html': 'best-seo-expert-in-nepal/',
     'blog/index.html': 'blog/',
+    'contact/index.html': 'contact/',
+    'case-studies/index.html': 'case-studies/',
     'blog/what-is-seo-and-how-does-it-work/index.html': 'blog/what-is-seo-and-how-does-it-work/',
   };
 
@@ -272,17 +337,26 @@
   var imagesPanel = document.getElementById('imagesPanel');
   var postsPanel = document.getElementById('postsPanel');
   var pagesPanel = document.getElementById('pagesPanel');
+  var casesPanel = document.getElementById('casesPanel');
+  var messagesPanel = document.getElementById('messagesPanel');
+  var mediaTabs = document.getElementById('mediaTabs');
+  var mediaPanel = document.getElementById('mediaPanel');
+  var historyPanel = document.getElementById('historyPanel');
+  var setupNotice = document.getElementById('setupNotice');
+  var healthNotice = document.getElementById('healthNotice');
   var loadingMsg = document.getElementById('loadingMsg');
   var saveBtn = document.getElementById('saveBtn');
   var previewBtn = document.getElementById('previewBtn');
   var logoutBtn = document.getElementById('logoutBtn');
   var statusBanner = document.getElementById('statusBanner');
 
+  var bannerTimer = null;
   function showBanner(text, isError) {
     statusBanner.textContent = text;
     statusBanner.classList.toggle('error-banner', !!isError);
     statusBanner.classList.add('show');
-    setTimeout(function () { statusBanner.classList.remove('show'); }, 3200);
+    clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(function () { statusBanner.classList.remove('show'); }, isError ? 7000 : 3200);
   }
 
   function showLogin(message) {
@@ -354,6 +428,88 @@
       return '<li><span class="check-icon">' + CHECK_ICON_SVG + '</span><span><strong>' + escapeHtml(it.label) + '</strong> ' + escapeHtml(it.text) + '</span></li>';
     }).join('\n              ');
   }
+
+  // Homepage lists. The parsers read the page's own markup through DOMParser
+  // (which never runs scripts or loads images), so what you edit is what is live.
+  function parseNodes(html, selector) {
+    var doc = new DOMParser().parseFromString('<body>' + (html || '') + '</body>', 'text/html');
+    return Array.prototype.slice.call(doc.querySelectorAll(selector));
+  }
+  function nodeText(node, selector) {
+    var el = node.querySelector(selector);
+    return el ? el.textContent.trim() : '';
+  }
+  function nodeIcon(node) {
+    var img = node.querySelector('img');
+    return img ? img.getAttribute('src') : '';
+  }
+
+  var LIST_TYPES = {
+    'repeater-skills': {
+      add: '+ Add Skill',
+      fields: [{ key: 'title', label: 'Title' }, { key: 'desc', label: 'Description', multiline: true }, { key: 'icon', label: 'Icon', icon: true }],
+      parse: function (html) {
+        return parseNodes(html, 'article.skill').map(function (n) { return { title: nodeText(n, 'h3'), desc: nodeText(n, 'p'), icon: nodeIcon(n) }; });
+      },
+      serialize: function (items) {
+        return items.map(function (it) {
+          var icon = it.icon ? '<div class="icon"><img src="' + escapeAttrValue(it.icon) + '" alt="" width="64" height="64" loading="lazy" decoding="async"></div>' : '';
+          return '<article class="skill">' + icon + '<h3>' + escapeHtml(it.title) + '</h3><p>' + escapeHtml(it.desc) + '</p></article>';
+        }).join('\n          ');
+      },
+    },
+    'repeater-tools': {
+      add: '+ Add Tool',
+      fields: [{ key: 'name', label: 'Name' }, { key: 'icon', label: 'Icon (optional)', icon: true }],
+      parse: function (html) {
+        return parseNodes(html, 'span.chip').map(function (n) { return { name: n.textContent.trim(), icon: nodeIcon(n) }; });
+      },
+      serialize: function (items) {
+        return items.map(function (it) {
+          var icon = it.icon ? '<img class="chip-icon" src="' + escapeAttrValue(it.icon) + '" alt="" loading="lazy">' : '';
+          return '<span class="chip">' + icon + escapeHtml(it.name) + '</span>';
+        }).join('\n          ');
+      },
+    },
+    'repeater-experience': {
+      add: '+ Add Job',
+      fields: [
+        { key: 'period', label: 'Dates, e.g. Jul 2026 - Present' }, { key: 'title', label: 'Job title' },
+        { key: 'company', label: 'Company and location' }, { key: 'bullets', label: 'Bullet points (one per line)', multiline: true, rows: 7 },
+      ],
+      parse: function (html) {
+        return parseNodes(html, 'article.timeline-card').map(function (n) {
+          return {
+            period: nodeText(n, '.year'), title: nodeText(n, 'h3'), company: nodeText(n, '.company'),
+            bullets: Array.prototype.map.call(n.querySelectorAll('li'), function (li) { return li.textContent.trim(); }).join('\n'),
+          };
+        });
+      },
+      serialize: function (items) {
+        return items.map(function (it) {
+          var bullets = it.bullets.split('\n').map(function (b) { return b.trim(); }).filter(Boolean);
+          return '<article class="timeline-card">\n            <span class="dot"></span>\n' +
+            '            <div class="year">' + escapeHtml(it.period) + '</div>\n' +
+            '            <h3>' + escapeHtml(it.title) + '</h3>\n' +
+            '            <div class="company">' + escapeHtml(it.company) + '</div>\n' +
+            '            <ul>\n' + bullets.map(function (b) { return '              <li>' + escapeHtml(b) + '</li>\n'; }).join('') +
+            '            </ul>\n          </article>';
+        }).join('\n          ');
+      },
+    },
+    'repeater-achievements': {
+      add: '+ Add Achievement',
+      fields: [{ key: 'title', label: 'Title' }, { key: 'org', label: 'Organization or detail' }, { key: 'desc', label: 'Description', multiline: true }],
+      parse: function (html) {
+        return parseNodes(html, 'article.card').map(function (n) { return { title: nodeText(n, 'h3'), org: nodeText(n, '.org'), desc: nodeText(n, 'p') }; });
+      },
+      serialize: function (items) {
+        return items.map(function (it) {
+          return '<article class="card"><h3>' + escapeHtml(it.title) + '</h3><div class="org">' + escapeHtml(it.org) + '</div><p>' + escapeHtml(it.desc) + '</p></article>';
+        }).join('\n          ');
+      },
+    },
+  };
 
   // ---- Live preview: client port of the server-side marker apply logic ----
 
@@ -431,24 +587,30 @@
   }
 
   function openPreview() {
-    if (currentPage === 'Images') { showBanner('Pick a page to preview first.'); return; }
-    previewOverlay = document.createElement('div');
-    previewOverlay.className = 'preview-overlay';
-    var panel = document.createElement('div');
-    panel.className = 'preview-panel';
-    var topBar = document.createElement('div');
-    topBar.className = 'preview-panel-bar';
-    var label = document.createElement('span');
-    label.textContent = 'Live preview — ' + currentPage + ' (unsaved edits included)';
-    var closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.className = 'preview-close';
-    closeBtn.textContent = '✕';
+    showPreview('Live preview — ' + currentPage + ' (unsaved edits included)', buildPreviewDoc(), false);
+  }
+
+  function showPreview(title, html, isolated) {
+    closePreview();
+    previewOverlay = el('div', 'preview-overlay');
+    var panel = el('div', 'preview-panel');
+    var topBar = el('div', 'preview-panel-bar');
+    topBar.appendChild(el('span', '', title));
+    var widths = el('div', 'row-actions');
+    [['Desktop', ''], ['Mobile', '390px']].forEach(function (w) {
+      var b = el('button', '', w[0]);
+      b.addEventListener('click', function () { previewIframe.style.cssText = w[1] ? 'max-width:' + w[1] + ';margin:0 auto' : ''; });
+      widths.appendChild(b);
+    });
+    topBar.appendChild(widths);
+    var closeBtn = el('button', 'preview-close', '✕');
+    closeBtn.setAttribute('aria-label', 'Close preview');
     closeBtn.addEventListener('click', closePreview);
-    topBar.appendChild(label);
     topBar.appendChild(closeBtn);
-    previewIframe = document.createElement('iframe');
-    previewIframe.srcdoc = buildPreviewDoc();
+    previewIframe = el('iframe');
+    // Page scripts may run, but without access to the signed-in admin.
+    if (isolated) previewIframe.setAttribute('sandbox', 'allow-scripts');
+    previewIframe.srcdoc = html;
     panel.appendChild(topBar);
     panel.appendChild(previewIframe);
     previewOverlay.appendChild(panel);
@@ -464,7 +626,399 @@
   previewBtn.addEventListener('click', openPreview);
   formGroups.addEventListener('input', schedulePreviewUpdate);
 
+  // ---- Shared request helpers ----
+
+  function api(url, body) {
+    var options = { credentials: 'same-origin' };
+    if (body) {
+      options.method = 'POST';
+      options.headers = { 'Content-Type': 'application/json' };
+      options.body = JSON.stringify(body);
+    }
+    return fetch(url, options).then(function (res) {
+      if (res.status === 401) { showLogin(); throw new Error('unauthenticated'); }
+      return res.json().catch(function () { return {}; }).then(function (d) {
+        if (!res.ok) throw new Error(d.error || 'Request failed (' + res.status + ').');
+        return d;
+      });
+    });
+  }
+  function reportError(err) {
+    if (err.message !== 'unauthenticated') showBanner(err.message, true);
+  }
+  function readFile(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(reader.result); };
+      reader.onerror = function () { reject(new Error('Could not read that file.')); };
+      reader.readAsDataURL(file);
+    });
+  }
+  function loadImage(src) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { reject(new Error('That file is not an image this browser can open.')); };
+      img.src = src;
+    });
+  }
+  // Redraw at a sensible web size. Browsers that cannot write the requested type
+  // return PNG instead, which callers must check for.
+  function encodeImage(img, mime) {
+    var scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    var canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    var ctx = canvas.getContext('2d');
+    if (mime === 'image/jpeg') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL(mime, 0.85);
+  }
+  // Every upload becomes a light WebP. GIFs stay as they are to keep animation.
+  function readImage(file) {
+    return readFile(file).then(function (original) {
+      if (file.type === 'image/gif') return original;
+      return loadImage(original).then(function (img) {
+        var webp = encodeImage(img, 'image/webp');
+        return webp.indexOf('data:image/webp') === 0 ? webp : original;
+      });
+    }).then(function (dataUrl) {
+      if (dataUrl.length > 4 * 1024 * 1024) throw new Error('Image is too large (max 3MB).');
+      return dataUrl;
+    });
+  }
+  function uploadMedia(file) {
+    return readImage(file)
+      .then(function (dataUrl) { return api('/api/cms?op=upload', { name: file.name, dataUrl: dataUrl }); })
+      .then(function (d) { return d.path; });
+  }
+  // Repo images are stored relative to the site root; /admin/ needs them absolute.
+  function adminImageSrc(src) {
+    return !src || /^(https?:)?\//i.test(src) ? src : '/' + src;
+  }
+  function el(tag, className, textContent) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (textContent !== undefined) node.textContent = textContent;
+    if (tag === 'button') node.type = 'button';
+    return node;
+  }
+  function filePicker(text, onFile) {
+    var label = el('label', 'file-input-label', text);
+    var input = el('input');
+    input.type = 'file';
+    input.accept = 'image/jpeg,image/png,image/webp,image/gif';
+    input.addEventListener('change', function () { if (input.files[0]) onFile(input.files[0]); input.value = ''; });
+    label.appendChild(input);
+    return label;
+  }
+
+  // ---- Unsaved changes ----
+  // The open editor registers { isDirty(), save() }; page forms are checked by value.
+  var currentEditor = null;
+
+  function hasUnsavedChanges() {
+    if (currentEditor) return currentEditor.isDirty();
+    return !!data && Object.keys(collectChangedValues()).length > 0;
+  }
+  function leaveSafely(proceed) {
+    if (!hasUnsavedChanges()) { proceed(); return; }
+    confirmModal('Discard unsaved changes?', 'You have edits on this screen that have not been saved.', proceed, 'Discard');
+  }
+  window.addEventListener('beforeunload', function (e) {
+    if (hasUnsavedChanges()) { e.preventDefault(); e.returnValue = ''; }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 's' || appView.classList.contains('hidden')) return;
+    e.preventDefault();
+    if (document.querySelector('.modal-overlay')) return;
+    if (currentEditor) currentEditor.save();
+    else if (saveBtn.style.display !== 'none') saveBtn.click();
+  });
+
+  // ---- Dialogs ----
+
+  function openModal(title, wide) {
+    var overlay = el('div', 'modal-overlay');
+    var card = el('div', 'modal-card' + (wide ? ' wide' : ''));
+    card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-modal', 'true');
+    card.setAttribute('aria-label', title);
+    card.appendChild(el('h3', '', title));
+    overlay.appendChild(card);
+    function close() { document.removeEventListener('keydown', onKey); overlay.remove(); }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(overlay);
+    return {
+      card: card,
+      close: close,
+      addActions: function (okText, onOk) {
+        var actions = el('div', 'modal-actions');
+        var cancel = el('button', 'modal-cancel', 'Cancel');
+        cancel.addEventListener('click', close);
+        var ok = el('button', 'modal-ok', okText);
+        ok.addEventListener('click', onOk);
+        actions.appendChild(cancel);
+        actions.appendChild(ok);
+        card.appendChild(actions);
+        return ok;
+      },
+    };
+  }
+  function modalField(modal, label, value) {
+    var wrap = el('div', 'field');
+    var lbl = el('label', '', label);
+    var input = el('input');
+    input.type = 'text';
+    input.value = value || '';
+    lbl.appendChild(input);
+    wrap.appendChild(lbl);
+    modal.card.appendChild(wrap);
+    return input;
+  }
+  function isSafeLink(url) {
+    return /^(https?:\/\/|mailto:|tel:|\/(?!\/)|#)\S+$/i.test(url) || url === '/';
+  }
+  function linkModal(currentUrl, onOk) {
+    var modal = openModal('Add link');
+    var input = modalField(modal, 'Address', currentUrl);
+    input.placeholder = 'https://example.com or /contact/';
+    var error = el('p', 'error');
+    modal.card.appendChild(error);
+    modal.addActions('Add link', function () {
+      var url = input.value.trim();
+      if (/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(url)) url = 'https://' + url;
+      if (!isSafeLink(url)) { error.textContent = 'Enter a full address such as https://example.com, or a page on this site such as /contact/.'; return; }
+      modal.close();
+      onOk(url);
+    });
+    input.focus();
+  }
+  // ---- Tables ----
+  var MAX_ROWS = 50, MAX_COLUMNS = 10;
+
+  function tableHtml(rows, columns, header) {
+    function row(tag, text) { return '<tr>' + new Array(columns + 1).join('<' + tag + '>' + text + '</' + tag + '>') + '</tr>'; }
+    return '<div class="table-wrap"><table>' + (header ? '<thead>' + row('th', 'Heading') + '</thead>' : '') +
+      '<tbody>' + new Array(rows + 1).join(row('td', 'Text')) + '</tbody></table></div>';
+  }
+  function tableModal(onOk) {
+    var modal = openModal('Insert table');
+    var size = el('div', 'table-size');
+    function number(label, value, max) {
+      var input = modalField(modal, label, String(value));
+      input.type = 'number';
+      input.min = 1;
+      input.max = max;
+      size.appendChild(input.closest('.field'));
+      return input;
+    }
+    var rows = number('Rows', 3, MAX_ROWS);
+    var columns = number('Columns', 3, MAX_COLUMNS);
+    modal.card.appendChild(size);
+    var headerLabel = el('label', 'check-label');
+    var header = el('input');
+    header.type = 'checkbox';
+    header.checked = true;
+    headerLabel.appendChild(header);
+    headerLabel.appendChild(document.createTextNode('Add a heading row on top'));
+    modal.card.appendChild(headerLabel);
+    var error = el('p', 'error');
+    modal.card.appendChild(error);
+    function submit() {
+      var r = Number(rows.value), c = Number(columns.value);
+      if (!(r % 1 === 0 && r >= 1 && r <= MAX_ROWS && c % 1 === 0 && c >= 1 && c <= MAX_COLUMNS)) {
+        error.textContent = 'Choose 1 to ' + MAX_ROWS + ' rows and 1 to ' + MAX_COLUMNS + ' columns.';
+        return;
+      }
+      modal.close();
+      onOk(tableHtml(r, c, header.checked));
+    }
+    modal.addActions('Insert table', submit);
+    size.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+    rows.select();
+  }
+  // Change the table around `cell`.
+  function tableEditModal(cell, onChange) {
+    var modal = openModal('Edit table');
+    modal.card.appendChild(el('p', '', 'Changes apply next to the cell your cursor is in. To insert another table, put the cursor outside this one.'));
+    var tools = el('div', 'table-tools');
+    var row = cell.parentNode;
+    var table = cell.closest('table');
+    var inHead = !!cell.closest('thead');
+    function newCell(tag) { return el(tag, '', tag === 'th' ? 'Heading' : 'Text'); }
+    function addRow(after) {
+      var added = el('tr');
+      for (var i = 0; i < row.cells.length; i++) added.appendChild(newCell('td'));
+      if (inHead) {
+        var body = table.tBodies[0] || table.appendChild(el('tbody'));
+        body.insertBefore(added, body.firstChild);
+      } else row.parentNode.insertBefore(added, after ? row.nextSibling : row);
+    }
+    function addColumn(after) {
+      var index = cell.cellIndex;
+      Array.prototype.forEach.call(table.rows, function (r) {
+        var ref = r.cells[index];
+        var tag = r.parentNode.tagName === 'THEAD' ? 'th' : 'td';
+        r.insertBefore(newCell(tag), ref ? (after ? ref.nextSibling : ref) : null);
+      });
+    }
+    function tool(text, run, disabled, danger) {
+      var b = el('button', danger ? 'danger' : '', text);
+      b.disabled = !!disabled;
+      b.addEventListener('click', function () { modal.close(); run(); onChange(); });
+      tools.appendChild(b);
+    }
+    var fullColumns = row.cells.length >= MAX_COLUMNS;
+    tool('Add row above', function () { addRow(false); }, inHead);
+    tool('Add row below', function () { addRow(true); });
+    tool('Add column left', function () { addColumn(false); }, fullColumns);
+    tool('Add column right', function () { addColumn(true); }, fullColumns);
+    tool('Delete this row', function () {
+      var part = row.parentNode;
+      row.remove();
+      if (part.tagName === 'THEAD' && !part.rows.length) part.remove();
+    }, table.rows.length < 2, true);
+    tool('Delete this column', function () {
+      var index = cell.cellIndex;
+      Array.prototype.forEach.call(table.rows, function (r) { if (r.cells[index]) r.cells[index].remove(); });
+    }, row.cells.length < 2, true);
+    tool('Delete whole table', function () { (table.closest('.table-wrap') || table).remove(); }, false, true);
+    modal.card.appendChild(tools);
+    var actions = el('div', 'modal-actions');
+    var cancel = el('button', 'modal-cancel', 'Close');
+    cancel.addEventListener('click', modal.close);
+    actions.appendChild(cancel);
+    modal.card.appendChild(actions);
+    tools.querySelector('button:not(:disabled)').focus();
+  }
+
+  // Upload a new image or reuse one from the library.
+  function imageModal(onOk) {
+    var modal = openModal('Insert image', true);
+    var chosen = null;
+    var status = el('p', 'hint', 'Upload an image, or pick one below.');
+    var gridEl = el('div', 'media-grid media-pick');
+    function choose(url, button) {
+      chosen = url;
+      Array.prototype.forEach.call(gridEl.children, function (c) { c.classList.toggle('selected', c === button); });
+      ok.disabled = false;
+    }
+    modal.card.appendChild(filePicker('Upload image', function (file) {
+      status.textContent = 'Uploading…';
+      uploadMedia(file).then(function (url) {
+        var tile = mediaTile({ url: url, name: file.name }, 'button');
+        tile.addEventListener('click', function () { choose(url, tile); });
+        gridEl.insertBefore(tile, gridEl.firstChild);
+        choose(url, tile);
+        status.textContent = 'Uploaded.';
+      }).catch(function (err) { status.textContent = err.message; });
+    }));
+    modal.card.appendChild(status);
+    modal.card.appendChild(gridEl);
+    var alt = modalField(modal, 'Description for screen readers and Google (alt text)');
+    var caption = modalField(modal, 'Caption (optional)');
+    var ok = modal.addActions('Insert', function () {
+      if (!alt.value.trim()) { status.textContent = 'Please describe the image first.'; alt.focus(); return; }
+      ok.disabled = true;
+      loadImage(adminImageSrc(chosen)).then(function (img) {
+        modal.close();
+        onOk({ url: chosen, alt: alt.value.trim(), caption: caption.value.trim(), width: img.naturalWidth, height: img.naturalHeight });
+      }).catch(function (err) { ok.disabled = false; status.textContent = err.message; });
+    });
+    ok.disabled = true;
+    if (cmsState === 'supabase') {
+      api('/api/cms?op=media').then(function (d) {
+        d.media.forEach(function (m) {
+          var tile = mediaTile(m, 'button');
+          tile.addEventListener('click', function () { choose(m.url, tile); });
+          gridEl.appendChild(tile);
+        });
+      }).catch(function (err) { status.textContent = err.message; });
+    }
+  }
+  function mediaTile(m, tag) {
+    var tile = el(tag, 'media-item');
+    var img = el('img');
+    img.src = adminImageSrc(m.url);
+    img.alt = '';
+    img.loading = 'lazy';
+    tile.appendChild(img);
+    tile.appendChild(el('span', 'media-name', m.name));
+    return tile;
+  }
+  function openHtmlPreview(kind, item) {
+    showBanner('Preparing preview…');
+    api('/api/cms?op=preview', { kind: kind, item: item }).then(function (d) {
+      var folder = { post: 'blog/', page: '', caseStudy: 'case-studies/' }[kind];
+      var base = '<base href="' + location.origin + '/' + folder + (item.slug || 'preview') + '/">';
+      showPreview('Preview — ' + (item.title || 'Untitled') + ' (not saved)', d.html.replace(/<head>/i, function (m) { return m + base; }), true);
+      statusBanner.classList.remove('show');
+    }).catch(reportError);
+  }
+
+  // Word, Google Docs and web pages paste with styles, classes and spans that
+  // break the site's design. Keep the structure and links, drop everything else.
+  var PASTE_TAGS = ['P', 'H2', 'H3', 'H4', 'UL', 'OL', 'LI', 'STRONG', 'EM', 'A', 'BLOCKQUOTE', 'BR', 'TABLE', 'THEAD', 'TBODY', 'TR', 'TH', 'TD'];
+  var PASTE_RENAME = { H1: 'H2', H5: 'H4', H6: 'H4', B: 'STRONG', I: 'EM' };
+  var PASTE_DROP = ['SCRIPT', 'STYLE', 'META', 'LINK', 'TITLE', 'IMG', 'IFRAME', 'OBJECT', 'SVG', 'FORM', 'INPUT', 'BUTTON'];
+  function cleanPaste(html) {
+    var source = new DOMParser().parseFromString(html, 'text/html').body;
+    function copy(from, to) {
+      Array.prototype.forEach.call(from.childNodes, function (node) {
+        if (node.nodeType === 3) { to.appendChild(document.createTextNode(node.nodeValue)); return; }
+        if (node.nodeType !== 1) return;
+        var tag = node.tagName.toUpperCase();
+        if (PASTE_DROP.indexOf(tag) !== -1) return;
+        tag = PASTE_RENAME[tag] || tag;
+        // Google Docs wraps everything in <b style="font-weight:normal">.
+        if (tag === 'STRONG' && /^(normal|400)$/.test(node.style.fontWeight)) tag = '';
+        if (tag === 'A' && !isSafeLink(node.getAttribute('href') || '')) tag = '';
+        if (PASTE_TAGS.indexOf(tag) === -1) { copy(node, to); return; }
+        var clean = document.createElement(tag);
+        if (tag === 'A') clean.setAttribute('href', node.getAttribute('href'));
+        copy(node, clean);
+        if (tag === 'BR' || clean.textContent.trim()) to.appendChild(clean);
+      });
+    }
+    var out = document.createElement('div');
+    copy(source, out);
+    return out.innerHTML;
+  }
+
   // ---- Field builders ----
+
+  function buildIconInput(sub, item, key) {
+    var row = el('div', 'icon-row');
+    var img = el('img');
+    img.alt = '';
+    var input = el('input');
+    input.type = 'text';
+    input.placeholder = 'Upload, or paste an image URL';
+    function sync() {
+      img.src = adminImageSrc(item[key]) || '';
+      img.style.display = item[key] ? '' : 'none';
+    }
+    input.value = item[key] || '';
+    input.addEventListener('input', function () { item[key] = input.value.trim(); sync(); });
+    row.appendChild(img);
+    row.appendChild(input);
+    row.appendChild(filePicker('Upload', function (file) {
+      showBanner('Uploading…');
+      uploadMedia(file)
+        .then(function (path) {
+          item[key] = path;
+          input.value = path;
+          sync();
+          schedulePreviewUpdate();
+          showBanner('Uploaded. Click Save Changes to publish it.');
+        })
+        .catch(reportError);
+    }));
+    sync();
+    sub.appendChild(row);
+  }
 
   function buildRepeater(wrap, items, itemLabels, addLabel) {
     var listEl = document.createElement('div');
@@ -476,16 +1030,33 @@
         var card = document.createElement('div');
         card.className = 'repeater-item';
 
+        var tools = el('div', 'item-tools');
+        [['↑', -1, 'Move up'], ['↓', 1, 'Move down']].forEach(function (move) {
+          var target = idx + move[1];
+          var moveBtn = el('button', '', move[0]);
+          moveBtn.title = move[2];
+          moveBtn.setAttribute('aria-label', move[2]);
+          moveBtn.disabled = target < 0 || target >= items.length;
+          moveBtn.addEventListener('click', function () {
+            items.splice(target, 0, items.splice(idx, 1)[0]);
+            renderList();
+            schedulePreviewUpdate();
+          });
+          tools.appendChild(moveBtn);
+        });
+
         var removeBtn = document.createElement('button');
         removeBtn.type = 'button';
         removeBtn.className = 'remove-item';
+        removeBtn.setAttribute('aria-label', 'Remove');
         removeBtn.textContent = '×';
         removeBtn.addEventListener('click', function () {
           items.splice(idx, 1);
           renderList();
           schedulePreviewUpdate();
         });
-        card.appendChild(removeBtn);
+        tools.appendChild(removeBtn);
+        card.appendChild(tools);
 
         itemLabels.forEach(function (fieldDef) {
           var sub = document.createElement('div');
@@ -493,8 +1064,14 @@
           var lbl = document.createElement('label');
           lbl.textContent = fieldDef.label;
           sub.appendChild(lbl);
+          if (fieldDef.icon) {
+            buildIconInput(sub, item, fieldDef.key);
+            card.appendChild(sub);
+            return;
+          }
           var input = fieldDef.multiline ? document.createElement('textarea') : document.createElement('input');
           if (!fieldDef.multiline) input.type = 'text';
+          if (fieldDef.rows) input.rows = fieldDef.rows;
           input.value = item[fieldDef.key] || '';
           input.addEventListener('input', function () { item[fieldDef.key] = input.value; });
           sub.appendChild(input);
@@ -546,7 +1123,70 @@
       addBtn('¶', '', 'formatBlock', 'p');
       addBtn('• List', '', 'insertUnorderedList');
       addBtn('1. List', '', 'insertOrderedList');
+      addBtn('Quote', '', 'formatBlock', 'blockquote');
     }
+
+    // Dialogs take focus away from the text, so remember where the cursor was.
+    function withSelection(action) {
+      var selection = window.getSelection();
+      var range = selection.rangeCount && box.contains(selection.anchorNode) ? selection.getRangeAt(0).cloneRange() : null;
+      action(range, function (command, value) {
+        box.focus();
+        var now = window.getSelection();
+        now.removeAllRanges();
+        if (range) now.addRange(range);
+        else { var end = document.createRange(); end.selectNodeContents(box); end.collapse(false); now.addRange(end); }
+        document.execCommand(command, false, value);
+        box.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    }
+    // execCommand('insertHTML') unwraps figures and divs when the cursor is inside
+    // a paragraph, so whole blocks go in after the current top-level block.
+    function insertBlock(range, html) {
+      var current = range && range.startContainer;
+      while (current && current !== box && current.parentNode !== box) current = current.parentNode;
+      var holder = el('div');
+      holder.innerHTML = html + '<p><br></p>';
+      var block = holder.firstChild;
+      var before = current && current !== box ? current.nextSibling : null;
+      while (holder.firstChild) box.insertBefore(holder.firstChild, before);
+      block.scrollIntoView({ block: 'nearest' });
+      box.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    function addAction(label, title, action) {
+      var b = el('button', '', label);
+      b.title = title;
+      b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      b.addEventListener('click', function () { withSelection(action); });
+      toolbar.appendChild(b);
+    }
+    addAction('Link', 'Turn the selected text into a link', function (range, run) {
+      var anchor = range && (range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentNode).closest('a');
+      if (!range || (range.collapsed && !anchor)) { showBanner('Select the text to link first.', true); return; }
+      if (anchor && range.collapsed) range.selectNodeContents(anchor);
+      linkModal(anchor ? anchor.getAttribute('href') : '', function (url) { run('createLink', url); });
+    });
+    addAction('Unlink', 'Remove the link', function (_range, run) { run('unlink'); });
+    if (expanded) {
+      addAction('Image', 'Insert an image', function (range) {
+        imageModal(function (img) {
+          insertBlock(range, '<figure><img src="' + escapeAttrValue(img.url) + '" alt="' + escapeAttrValue(img.alt) + '" width="' + img.width + '" height="' + img.height +
+            '" loading="lazy" decoding="async">' + (img.caption ? '<figcaption>' + escapeHtml(img.caption) + '</figcaption>' : '') + '</figure>');
+        });
+      });
+      addAction('Table', 'Insert a table, or change the one the cursor is in', function (range) {
+        var node = range && range.startContainer;
+        var cell = node && (node.nodeType === 1 ? node : node.parentNode).closest('td, th');
+        if (cell && box.contains(cell)) tableEditModal(cell, function () { box.dispatchEvent(new Event('input', { bubbles: true })); });
+        else tableModal(function (html) { insertBlock(range, html); });
+      });
+      addAction('FAQ', 'Insert a question and answer (adds FAQ data for Google in blog posts)', function (range) {
+        insertBlock(range, '<div class="faq-item"><h3>Question?</h3><p>Answer.</p></div>');
+      });
+    }
+    addAction('Clear', 'Remove bold, italic and other formatting', function (_range, run) { run('removeFormat'); });
+    addAction('↶', 'Undo', function (_range, run) { run('undo'); });
+    addAction('↷', 'Redo', function (_range, run) { run('redo'); });
     wrap.appendChild(toolbar);
 
     var box = document.createElement('div');
@@ -554,6 +1194,29 @@
     box.contentEditable = 'true';
     box.innerHTML = initialHtml || '';
     wrap.appendChild(box);
+
+    box.addEventListener('paste', function (e) {
+      var html = e.clipboardData && e.clipboardData.getData('text/html');
+      if (!html) return; // plain text pastes safely on its own
+      e.preventDefault();
+      document.execCommand('insertHTML', false, cleanPaste(html));
+    });
+
+    // Raw HTML view, for blocks the toolbar cannot make (stat cards, tables, images).
+    if (expanded) {
+      var htmlBox = el('textarea', 'html-box hidden');
+      var htmlBtn = el('button', '', 'HTML');
+      htmlBtn.addEventListener('click', function () {
+        var showHtml = htmlBox.classList.contains('hidden');
+        if (showHtml) htmlBox.value = box.innerHTML;
+        htmlBox.classList.toggle('hidden', !showHtml);
+        box.classList.toggle('hidden', showHtml);
+        htmlBtn.textContent = showHtml ? 'Visual' : 'HTML';
+      });
+      htmlBox.addEventListener('input', function () { box.innerHTML = htmlBox.value; });
+      toolbar.appendChild(htmlBtn);
+      wrap.appendChild(htmlBox);
+    }
 
     box.addEventListener('focus', function () {
       document.execCommand('defaultParagraphSeparator', false, 'p');
@@ -616,11 +1279,26 @@
       var checkItems = parseChecklist(data.values[f.id]);
       buildRepeater(wrap, checkItems, [{ key: 'label', label: 'Lead-in (bold)' }, { key: 'text', label: 'Rest of the sentence', multiline: true }], '+ Add Item');
       controllers[f.id] = { getValue: function () { return serializeChecklist(checkItems); } };
+
+    } else if (LIST_TYPES[f.type]) {
+      var listType = LIST_TYPES[f.type];
+      wrap.appendChild(el('label', '', f.label));
+      var listItems = listType.parse(data.values[f.id]);
+      buildRepeater(wrap, listItems, listType.fields, listType.add);
+      controllers[f.id] = { getValue: function () { return listType.serialize(listItems); } };
     }
   }
 
   function renderPageForm(pageName) {
     formGroups.innerHTML = '';
+    controllers = {};
+    var parent = menuItemFor(pageName);
+    if (parent !== pageName) {
+      var back = el('button', 'editor-back', '← Back to ' + parent);
+      back.addEventListener('click', function () { leaveSafely(function () { selectPage(parent); }); });
+      formGroups.appendChild(back);
+      formGroups.appendChild(el('h1', 'screen-title', pageName));
+    }
     var pageFields = data.fields.filter(function (f) { return f.page === pageName; });
     var groups = {};
     var order = [];
@@ -642,35 +1320,30 @@
       });
       formGroups.appendChild(section);
     });
+    // Compare against what the form reads back, not the raw HTML, so opening a
+    // page never counts as a change.
+    originalValues = {};
+    pageFields.forEach(function (f) { if (controllers[f.id]) originalValues[f.id] = controllers[f.id].getValue(); });
   }
 
+  // Site images keep their exact file name, so convert to that type and to the
+  // WebP copy that browsers actually display.
   function uploadImage(field, file, statusEl, imgEl) {
-    if (file.size > 4 * 1024 * 1024) {
-      statusEl.textContent = 'File is too large (max 4MB).';
-      return;
-    }
-    var reader = new FileReader();
-    reader.onload = function () {
-      statusEl.textContent = 'Uploading…';
-      fetch('/api/upload-image', {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: field.id, dataUrl: reader.result }),
-      })
-        .then(function (res) {
-          if (res.status === 401) { showLogin(); throw new Error('unauthenticated'); }
-          return res.json().then(function (d) { if (!res.ok) throw new Error(d.error || 'Upload failed.'); return d; });
-        })
-        .then(function () {
-          statusEl.textContent = 'Saved — the site will redeploy in a minute or two.';
-          imgEl.src = field.url.split('?')[0] + '?t=' + Date.now();
-        })
-        .catch(function (err) {
-          if (err.message !== 'unauthenticated') statusEl.textContent = err.message;
-        });
-    };
-    reader.readAsDataURL(file);
+    statusEl.textContent = 'Uploading…';
+    readFile(file).then(loadImage).then(function (img) {
+      var mime = /\.png$/.test(field.path) ? 'image/png' : 'image/jpeg';
+      var preview = encodeImage(img, mime);
+      return api('/api/upload-image', {
+        id: field.id,
+        dataUrl: preview,
+        webpDataUrl: field.webp ? encodeImage(img, 'image/webp') : undefined,
+      }).then(function () {
+        statusEl.textContent = 'Saved. The site will redeploy in a minute or two.';
+        imgEl.src = preview;
+      });
+    }).catch(function (err) {
+      if (err.message !== 'unauthenticated') statusEl.textContent = err.message;
+    });
   }
 
   function renderImagesPanel() {
@@ -742,6 +1415,12 @@
       .replace(/^-+|-+$/g, '');
   }
 
+  // Posts are scheduled by day, in Nepal time, wherever this page is opened.
+  function nepalDate(value) { return new Date(new Date(value).getTime() + 345 * 60000).toISOString().slice(0, 10); }
+  function nepalDay(value) {
+    return new Date(value).toLocaleDateString(undefined, { timeZone: 'Asia/Kathmandu', day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
   function statusBadgeEl(status) {
     var span = document.createElement('span');
     span.className = 'status-badge ' + status;
@@ -749,7 +1428,7 @@
     return span;
   }
 
-  function confirmModal(title, message, onConfirm) {
+  function confirmModal(title, message, onConfirm, confirmText) {
     var overlay = document.createElement('div');
     overlay.className = 'modal-overlay';
     var card = document.createElement('div');
@@ -758,7 +1437,7 @@
     var p = document.createElement('p'); p.textContent = message;
     var actions = document.createElement('div'); actions.className = 'modal-actions';
     var cancelBtn = document.createElement('button'); cancelBtn.type = 'button'; cancelBtn.className = 'modal-cancel'; cancelBtn.textContent = 'Cancel';
-    var confirmBtn = document.createElement('button'); confirmBtn.type = 'button'; confirmBtn.className = 'modal-confirm'; confirmBtn.textContent = 'Delete';
+    var confirmBtn = document.createElement('button'); confirmBtn.type = 'button'; confirmBtn.className = 'modal-confirm'; confirmBtn.textContent = confirmText || 'Delete';
     cancelBtn.addEventListener('click', function () { overlay.remove(); });
     confirmBtn.addEventListener('click', function () { overlay.remove(); onConfirm(); });
     actions.appendChild(cancelBtn); actions.appendChild(confirmBtn);
@@ -785,7 +1464,7 @@
   }
 
   function renderPostsPanel() {
-    if (postsView === 'editor') { renderPostEditor(editingPost); return; }
+    if (postsView === 'editor') { renderEditor('post', editingPost); return; }
     renderPostsListView();
   }
 
@@ -896,16 +1575,11 @@
         } else {
           titleTd.textContent = p.title;
         }
-        if (p.external) {
-          var badge = document.createElement('span');
-          badge.style.cssText = 'margin-left:8px;font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;';
-          badge.textContent = '(legacy page)';
-          titleTd.appendChild(badge);
-        }
         tr.appendChild(titleTd);
 
         var statusTd = document.createElement('td');
         statusTd.appendChild(statusBadgeEl(p.status));
+        if (p.status === 'scheduled') statusTd.appendChild(el('span', 'status-date', nepalDay(p.scheduledDate)));
         tr.appendChild(statusTd);
 
         var catTd = document.createElement('td');
@@ -941,10 +1615,12 @@
           });
           actionsWrap.appendChild(editBtn); actionsWrap.appendChild(rowDelBtn);
         } else {
-          var note = document.createElement('span');
-          note.style.cssText = 'font-size:12px;color:var(--muted)';
-          note.textContent = 'Edit via Article page';
-          actionsWrap.appendChild(note);
+          var form = data.fields.filter(function (f) { return f.file === 'blog/' + p.slug + '/index.html'; })[0];
+          if (form) {
+            var formBtn = el('button', '', 'Edit');
+            formBtn.addEventListener('click', function () { selectPage(form.page); });
+            actionsWrap.appendChild(formBtn);
+          }
         }
         actionsTd.appendChild(actionsWrap);
         tr.appendChild(actionsTd);
@@ -961,195 +1637,234 @@
     updateBulkBar();
   }
 
-  function renderPostEditor(post) {
-    postsPanel.innerHTML = '';
-    var isNew = !post;
-    var state = isNew ? {
-      title: '', slug: '', metaTitle: '', metaDescription: '', excerpt: '',
-      coverImage: '', category: '', tags: [], author: 'Prabal Raj Shakya', body: '', readTime: '',
-    } : Object.assign({}, post);
-    var originalSlug = isNew ? null : post.slug;
+  // ---- Content editor (blog posts, pages and case studies) ----
 
-    var backBtn = document.createElement('button');
-    backBtn.type = 'button'; backBtn.className = 'editor-back'; backBtn.textContent = '← Back to all posts';
-    backBtn.addEventListener('click', function () { postsView = 'list'; renderPostsPanel(); });
-    postsPanel.appendChild(backBtn);
+  var EDITORS = {
+    post: {
+      noun: 'Post', url: '/api/posts', key: 'post', prefix: '/blog/', panel: postsPanel, image: 'coverImage', schedule: true,
+      defaults: { author: 'Prabal Raj Shakya', tags: [] },
+      back: function () { postsView = 'list'; loadPostsList(); },
+      main: [{ fields: [{ key: 'excerpt', label: 'Summary (shown in listings)', multiline: true }] }],
+      side: [{ title: 'Details', fields: [
+        { key: 'category', label: 'Category' }, { key: 'tags', label: 'Tags (comma separated)', list: true }, { key: 'author', label: 'Author' },
+      ] }],
+      sources: true,
+    },
+    page: {
+      noun: 'Page', url: '/api/pages', key: 'page', prefix: '/', panel: pagesPanel, image: 'heroImage',
+      defaults: {},
+      back: function () { pagesView = 'list'; loadPagesList(); },
+      intro: [{ title: 'Header', fields: [{ key: 'eyebrow', label: 'Small text above the heading' }, { key: 'lead', label: 'Text under the heading', multiline: true }] }],
+      main: [{ title: 'Bottom banner', fields: [{ key: 'ctaHeading', label: 'Heading' }, { key: 'ctaSubtext', label: 'Text', multiline: true }] }],
+      side: [],
+    },
+    caseStudy: {
+      noun: 'Case Study', url: '/api/case-studies', key: 'caseStudy', prefix: '/case-studies/', panel: casesPanel, image: 'coverImage',
+      defaults: { category: 'SEO case study' },
+      back: function () { loadCasesList(); },
+      main: [{ fields: [{ key: 'excerpt', label: 'Summary (shown on the case studies page)', multiline: true }] }],
+      side: [{ title: 'Client', fields: [{ key: 'clientName', label: 'Name' }, { key: 'clientUrl', label: 'Website (https://…)' }, { key: 'category', label: 'Label' }] }],
+    },
+  };
+  // Google usually cuts titles near 60 characters and descriptions near 160.
+  var SEO_GROUP = { title: 'SEO', fields: [
+    { key: 'metaTitle', label: 'Meta title', limit: 60 }, { key: 'metaDescription', label: 'Meta description', multiline: true, limit: 160 },
+  ] };
 
-    var grid = document.createElement('div');
-    grid.className = 'editor-grid';
-    postsPanel.appendChild(grid);
+  // `item` is the saved version (null for new). `restored` optionally supplies
+  // older content to start from; it is only a draft on screen until saved.
+  function renderEditor(kind, item, restored) {
+    var cfg = EDITORS[kind];
+    var panel = cfg.panel;
+    var state = Object.assign({ title: '', slug: '', body: '' }, cfg.defaults, item, restored);
+    if (item) state.slug = item.slug;
+    var slugTouched = !!state.slug;
+    var live = item && item.status === 'published';
+    panel.innerHTML = '';
 
-    var main = document.createElement('div');
-    var side = document.createElement('div');
-    side.className = 'editor-side';
+    var backBtn = el('button', 'editor-back', '← Back to list');
+    backBtn.addEventListener('click', function () { leaveSafely(function () { currentEditor = null; cfg.back(); }); });
+    panel.appendChild(backBtn);
+    var grid = el('div', 'editor-grid');
+    var main = el('div');
+    var side = el('div', 'editor-side');
     grid.appendChild(main);
     grid.appendChild(side);
+    panel.appendChild(grid);
 
-    var titleGroup = document.createElement('div'); titleGroup.className = 'group';
-    var titleLabel = document.createElement('label'); titleLabel.textContent = 'Title';
-    var titleInput = document.createElement('input'); titleInput.type = 'text'; titleInput.value = state.title;
-    var slugPreview = document.createElement('div'); slugPreview.className = 'slug-preview';
-    function updateSlugPreview() { slugPreview.innerHTML = 'URL: <code>/blog/' + (state.slug || 'your-slug') + '/</code>'; }
-    titleInput.addEventListener('input', function () {
-      state.title = titleInput.value;
-      if (isNew) state.slug = slugifyClient(titleInput.value);
-      updateSlugPreview();
-    });
-    updateSlugPreview();
-    titleGroup.appendChild(titleLabel); titleGroup.appendChild(titleInput); titleGroup.appendChild(slugPreview);
-    main.appendChild(titleGroup);
-
-    var bodyGroup = document.createElement('div'); bodyGroup.className = 'group';
-    var bodyLabel = document.createElement('label'); bodyLabel.textContent = 'Body';
-    bodyGroup.appendChild(bodyLabel);
-    var bodyBox = buildRichText(bodyGroup, state.body, true);
-    main.appendChild(bodyGroup);
-
-    var excerptGroup = document.createElement('div'); excerptGroup.className = 'group';
-    var excerptLabel = document.createElement('label'); excerptLabel.textContent = 'Excerpt / Summary';
-    var excerptInput = document.createElement('textarea'); excerptInput.value = state.excerpt;
-    excerptInput.addEventListener('input', function () { state.excerpt = excerptInput.value; });
-    excerptGroup.appendChild(excerptLabel); excerptGroup.appendChild(excerptInput);
-    main.appendChild(excerptGroup);
-
-    var seoGroup = document.createElement('div'); seoGroup.className = 'group';
-    var seoH2 = document.createElement('h2'); seoH2.textContent = 'SEO';
-    seoGroup.appendChild(seoH2);
-    var metaTitleLabel = document.createElement('label'); metaTitleLabel.textContent = 'Meta Title';
-    var metaTitleInput = document.createElement('input'); metaTitleInput.type = 'text'; metaTitleInput.value = state.metaTitle;
-    metaTitleInput.addEventListener('input', function () { state.metaTitle = metaTitleInput.value; });
-    var metaDescLabel = document.createElement('label'); metaDescLabel.textContent = 'Meta Description'; metaDescLabel.style.marginTop = '14px';
-    var metaDescInput = document.createElement('textarea'); metaDescInput.value = state.metaDescription;
-    metaDescInput.addEventListener('input', function () { state.metaDescription = metaDescInput.value; });
-    seoGroup.appendChild(metaTitleLabel); seoGroup.appendChild(metaTitleInput);
-    seoGroup.appendChild(metaDescLabel); seoGroup.appendChild(metaDescInput);
-    main.appendChild(seoGroup);
-
-    var coverGroup = document.createElement('div'); coverGroup.className = 'group';
-    var coverLabel = document.createElement('label'); coverLabel.textContent = 'Cover Image';
-    var coverImg = document.createElement('img'); coverImg.className = 'cover-preview';
-    coverImg.src = state.coverImage || '';
-    coverImg.style.display = state.coverImage ? '' : 'none';
-    var coverFileLabel = document.createElement('label'); coverFileLabel.className = 'file-input-label'; coverFileLabel.textContent = 'Upload Cover';
-    var coverFileInput = document.createElement('input'); coverFileInput.type = 'file'; coverFileInput.accept = 'image/*';
-    coverFileLabel.appendChild(coverFileInput);
-    var coverStatus = document.createElement('div'); coverStatus.className = 'image-status';
-    coverFileInput.addEventListener('change', function () {
-      if (!coverFileInput.files || !coverFileInput.files[0]) return;
-      if (!state.slug) { coverStatus.textContent = 'Enter a title first so a URL slug exists.'; return; }
-      var file = coverFileInput.files[0];
-      if (file.size > 4 * 1024 * 1024) { coverStatus.textContent = 'File too large (max 4MB).'; return; }
-      var reader = new FileReader();
-      reader.onload = function () {
-        coverStatus.textContent = 'Uploading…';
-        fetch('/api/posts?op=upload-cover', {
-          method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ slug: state.slug, dataUrl: reader.result }),
-        })
-          .then(function (res) {
-            if (res.status === 401) { showLogin(); throw new Error('unauthenticated'); }
-            return res.json().then(function (d) { if (!res.ok) throw new Error(d.error || 'Upload failed.'); return d; });
-          })
-          .then(function (d) {
-            state.coverImage = d.path;
-            coverImg.src = d.path + '?t=' + Date.now();
-            coverImg.style.display = '';
-            coverStatus.textContent = 'Uploaded.';
-          })
-          .catch(function (err) { if (err.message !== 'unauthenticated') coverStatus.textContent = err.message; });
-      };
-      reader.readAsDataURL(file);
-    });
-    coverGroup.appendChild(coverLabel); coverGroup.appendChild(coverImg); coverGroup.appendChild(coverFileLabel); coverGroup.appendChild(coverStatus);
-    side.appendChild(coverGroup);
-
-    var metaGroup = document.createElement('div'); metaGroup.className = 'group';
-    var catLabel = document.createElement('label'); catLabel.textContent = 'Category';
-    var catInput = document.createElement('input'); catInput.type = 'text'; catInput.value = state.category;
-    catInput.addEventListener('input', function () { state.category = catInput.value; });
-    var tagsLabel = document.createElement('label'); tagsLabel.textContent = 'Tags (comma separated)'; tagsLabel.style.marginTop = '14px';
-    var tagsInput = document.createElement('input'); tagsInput.type = 'text'; tagsInput.value = (state.tags || []).join(', ');
-    tagsInput.addEventListener('input', function () { state.tags = tagsInput.value.split(',').map(function (t) { return t.trim(); }).filter(Boolean); });
-    var authorLabel = document.createElement('label'); authorLabel.textContent = 'Author'; authorLabel.style.marginTop = '14px';
-    var authorInput = document.createElement('input'); authorInput.type = 'text'; authorInput.value = state.author;
-    authorInput.addEventListener('input', function () { state.author = authorInput.value; });
-    metaGroup.appendChild(catLabel); metaGroup.appendChild(catInput);
-    metaGroup.appendChild(tagsLabel); metaGroup.appendChild(tagsInput);
-    metaGroup.appendChild(authorLabel); metaGroup.appendChild(authorInput);
-    side.appendChild(metaGroup);
-
-    var actionsGroup = document.createElement('div'); actionsGroup.className = 'group editor-actions';
-    var statusLine = document.createElement('div');
-    statusLine.style.cssText = 'font-size:12px;color:var(--muted);margin-bottom:4px;';
-    statusLine.textContent = isNew ? 'Not saved yet.' : ('Status: ' + state.status + (state.updatedAt ? ' · Updated ' + new Date(state.updatedAt).toLocaleString() : ''));
-    actionsGroup.appendChild(statusLine);
-
-    function doSave(action, scheduledDate) {
-      if (!state.title.trim()) { showBanner('A title is required.', true); return; }
-      state.body = bodyBox.innerHTML;
-      var payload = {
-        post: {
-          slug: state.slug, title: state.title, metaTitle: state.metaTitle, metaDescription: state.metaDescription,
-          excerpt: state.excerpt, coverImage: state.coverImage, category: state.category, tags: state.tags,
-          author: state.author, body: state.body,
-        },
-        action: action,
-        originalSlug: originalSlug,
-        scheduledDate: scheduledDate || undefined,
-      };
-      fetch('/api/posts?op=save', {
-        method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
-        .then(function (res) {
-          if (res.status === 401) { showLogin(); throw new Error('unauthenticated'); }
-          return res.json().then(function (d) { if (!res.ok) throw new Error(d.error || 'Save failed.'); return d; });
-        })
-        .then(function (d) {
-          showBanner('Saved.');
-          editingPost = d.post;
-          postsView = 'editor';
-          renderPostEditor(d.post);
-        })
-        .catch(function (err) { if (err.message !== 'unauthenticated') showBanner(err.message, true); });
+    function group(parent, title) {
+      var g = el('div', 'group');
+      if (title) g.appendChild(el('h2', '', title));
+      parent.appendChild(g);
+      return g;
+    }
+    function field(parent, f) {
+      var wrap = el('div', 'field');
+      var input = el(f.multiline ? 'textarea' : 'input');
+      if (!f.multiline) input.type = 'text';
+      input.id = 'edit-' + f.key;
+      input.value = f.list ? (state[f.key] || []).join(', ') : state[f.key] || '';
+      var lbl = el('label', '', f.label);
+      lbl.htmlFor = input.id;
+      wrap.appendChild(lbl);
+      wrap.appendChild(input);
+      var counter = f.limit ? wrap.appendChild(el('div', 'counter')) : null;
+      function count() {
+        if (!counter) return;
+        counter.textContent = input.value.length + ' of about ' + f.limit + ' characters';
+        counter.classList.toggle('over', input.value.length > f.limit);
+      }
+      input.addEventListener('input', function () {
+        state[f.key] = f.list ? input.value.split(',').map(function (t) { return t.trim(); }).filter(Boolean) : input.value;
+        count();
+      });
+      count();
+      parent.appendChild(wrap);
+      return input;
+    }
+    function groups(parent, list) {
+      (list || []).forEach(function (g) {
+        var node = group(parent, g.title);
+        g.fields.forEach(function (f) { field(node, f); });
+      });
     }
 
-    var draftBtn = document.createElement('button'); draftBtn.type = 'button'; draftBtn.className = 'btn-draft'; draftBtn.textContent = 'Save as Draft';
-    draftBtn.addEventListener('click', function () { doSave('draft'); });
-    var publishBtn = document.createElement('button'); publishBtn.type = 'button'; publishBtn.className = 'btn-publish'; publishBtn.textContent = 'Publish';
-    publishBtn.addEventListener('click', function () { doSave('publish'); });
-    actionsGroup.appendChild(draftBtn); actionsGroup.appendChild(publishBtn);
+    var titleGroup = group(main);
+    var titleInput = field(titleGroup, { key: 'title', label: 'Title' });
+    if (item) {
+      titleGroup.appendChild(el('div', 'slug-preview', 'URL: ' + cfg.prefix + state.slug + '/ (fixed after the first save, so links and rankings keep working)'));
+    } else {
+      var slugInput = field(titleGroup, { key: 'slug', label: 'URL ending' });
+      var slugPreview = titleGroup.appendChild(el('div', 'slug-preview'));
+      var syncSlug = function () { slugPreview.textContent = 'URL: ' + cfg.prefix + (state.slug || 'your-slug') + '/'; };
+      titleInput.addEventListener('input', function () {
+        if (!slugTouched) slugInput.value = state.slug = slugifyClient(state.title);
+        syncSlug();
+      });
+      slugInput.addEventListener('input', function () { slugTouched = !!slugInput.value; state.slug = slugifyClient(slugInput.value); syncSlug(); });
+      slugInput.addEventListener('blur', function () { slugInput.value = state.slug; });
+      syncSlug();
+    }
 
-    var scheduleRow = document.createElement('div'); scheduleRow.className = 'schedule-row';
-    var scheduleInput = document.createElement('input'); scheduleInput.type = 'datetime-local';
-    var scheduleBtn = document.createElement('button'); scheduleBtn.type = 'button'; scheduleBtn.textContent = 'Schedule';
-    scheduleBtn.addEventListener('click', function () {
-      if (!scheduleInput.value) { showBanner('Pick a date and time first.', true); return; }
-      doSave('schedule', new Date(scheduleInput.value).toISOString());
+    groups(main, cfg.intro);
+    var bodyGroup = group(main);
+    bodyGroup.appendChild(el('label', '', 'Content'));
+    var bodyBox = buildRichText(bodyGroup, state.body, true);
+    groups(main, cfg.main);
+    if (cfg.sources) {
+      var sourcesGroup = group(main, 'Sources');
+      state.sources = (state.sources || []).map(function (x) { return { t: x.t, u: x.u }; });
+      buildRepeater(sourcesGroup, state.sources, [{ key: 't', label: 'Title' }, { key: 'u', label: 'Address (https://…)' }], '+ Add Source');
+    }
+    groups(main, [SEO_GROUP]);
+
+    var imageGroup = group(side, 'Main image (1200 × 630)');
+    var image = el('img', 'cover-preview');
+    image.alt = '';
+    var removeImage = el('button', 'editor-back', 'Remove image');
+    function syncImage() {
+      image.src = adminImageSrc(state[cfg.image]) || '';
+      image.style.display = removeImage.style.display = state[cfg.image] ? '' : 'none';
+    }
+    var imageStatus = el('div', 'image-status');
+    imageGroup.appendChild(image);
+    imageGroup.appendChild(filePicker('Upload', function (file) {
+      imageStatus.textContent = 'Uploading…';
+      uploadMedia(file).then(function (path) {
+        state[cfg.image] = path;
+        syncImage();
+        imageStatus.textContent = 'Uploaded. Save to keep it.';
+      }).catch(function (err) { imageStatus.textContent = err.message; });
+    }));
+    removeImage.addEventListener('click', function () { state[cfg.image] = ''; syncImage(); });
+    imageGroup.appendChild(imageStatus);
+    imageGroup.appendChild(removeImage);
+    syncImage();
+    if (kind !== 'page') field(imageGroup, { key: 'coverAlt', label: 'Image description (alt text)', multiline: true });
+    groups(side, cfg.side);
+
+    function snapshot() {
+      state.body = bodyBox.innerHTML;
+      return JSON.stringify(state);
+    }
+    function save(action, scheduledDate) {
+      snapshot();
+      if (!state.title.trim()) { showBanner('A title is required.', true); return; }
+      grid.inert = true; // nothing typed while saving can get lost
+      showBanner('Saving…');
+      var payload = { action: action, originalSlug: item ? item.slug : null, scheduledDate: scheduledDate };
+      payload[cfg.key] = state;
+      api(cfg.url + '?op=save', payload).then(function (d) {
+        showBanner({ publish: 'Published. The site will redeploy in a minute or two.', schedule: 'Scheduled for ' + nepalDay(scheduledDate) + '.', draft: 'Saved as draft.' }[action]);
+        renderEditor(kind, d[cfg.key]);
+      }).catch(function (err) {
+        grid.inert = false;
+        reportError(err);
+      });
+    }
+
+    var actions = group(side);
+    actions.classList.add('editor-actions');
+    actions.appendChild(el('div', 'slug-preview', !item ? 'Not saved yet.' :
+      'Status: ' + item.status + (item.status === 'scheduled' ? ' for ' + nepalDay(item.scheduledDate) : '') + ' · Updated ' + new Date(item.updatedAt).toLocaleString()));
+    function action(text, className, onClick) {
+      var b = el('button', className, text);
+      b.addEventListener('click', onClick);
+      actions.appendChild(b);
+    }
+    action('Preview', 'btn-draft', function () { snapshot(); openHtmlPreview(kind, state); });
+    var scheduled = !!item && item.status === 'scheduled';
+    // Saving a scheduled post keeps its date; only "Cancel schedule" removes it.
+    if (scheduled) action('Save changes', 'btn-publish', function () { save('schedule', item.scheduledDate); });
+    action(live ? 'Update' : scheduled ? 'Publish now' : 'Publish', scheduled ? 'btn-draft' : 'btn-publish', function () { save('publish'); });
+    action(live ? 'Unpublish (keep as draft)' : scheduled ? 'Cancel schedule (keep as draft)' : 'Save as Draft', 'btn-draft', function () {
+      if (!live) { save('draft'); return; }
+      confirmModal('Unpublish this?', 'Its page is taken off the live site. You can publish it again later.', function () { save('draft'); }, 'Unpublish');
     });
-    scheduleRow.appendChild(scheduleInput); scheduleRow.appendChild(scheduleBtn);
-    actionsGroup.appendChild(scheduleRow);
-
-    if (!isNew) {
-      var deleteBtn = document.createElement('button'); deleteBtn.type = 'button'; deleteBtn.className = 'btn-delete-post'; deleteBtn.textContent = 'Delete Post';
-      deleteBtn.addEventListener('click', function () {
-        confirmModal('Delete this post?', 'This removes its live page and cannot be undone.', function () {
-          fetch('/api/posts?op=delete', {
-            method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ slug: state.slug }),
-          })
-            .then(function (res) {
-              if (res.status === 401) { showLogin(); throw new Error('unauthenticated'); }
-              return res.json().then(function (d) { if (!res.ok) throw new Error(d.error || 'Delete failed.'); return d; });
-            })
-            .then(function () { showBanner('Post deleted.'); postsView = 'list'; loadPostsList(); })
-            .catch(function (err) { if (err.message !== 'unauthenticated') showBanner(err.message, true); });
+    if (live) actions.appendChild(viewLink(cfg.prefix + item.slug + '/'));
+    if (cfg.schedule && !live) {
+      var row = el('div', 'schedule-row');
+      var when = el('input');
+      when.type = 'date';
+      when.min = nepalDate(Date.now() + 86400000);
+      if (scheduled) when.value = nepalDate(item.scheduledDate);
+      when.setAttribute('aria-label', 'Publish date');
+      var scheduleBtn = el('button', '', scheduled ? 'Change date' : 'Schedule');
+      scheduleBtn.addEventListener('click', function () {
+        if (!when.value) { showBanner('Pick a date first.', true); return; }
+        if (when.value < when.min) { showBanner('Pick tomorrow or later. To publish today, use Publish.', true); return; }
+        save('schedule', new Date(when.value + 'T00:00:00+05:45').toISOString());
+      });
+      row.appendChild(when);
+      row.appendChild(scheduleBtn);
+      actions.appendChild(row);
+      actions.appendChild(el('p', 'hint', 'Goes live by itself on that date, between about 8:45 and 9:45 AM Nepal time. If that fails, it is tried again twice the same day.'));
+    }
+    if (item) {
+      action('Delete ' + cfg.noun, 'btn-delete-post', function () {
+        confirmModal('Delete this ' + cfg.noun.toLowerCase() + '?', 'This also removes its live page.', function () {
+          api(cfg.url + '?op=delete', { slug: item.slug }).then(function () {
+            showBanner(cfg.noun + ' deleted.');
+            currentEditor = null;
+            cfg.back();
+          }).catch(reportError);
         });
       });
-      actionsGroup.appendChild(deleteBtn);
     }
 
-    side.appendChild(actionsGroup);
+    var saved = snapshot();
+    currentEditor = {
+      isDirty: function () { return !!restored || snapshot() !== saved; },
+      save: function () { if (scheduled) save('schedule', item.scheduledDate); else save(live ? 'publish' : 'draft'); },
+    };
+  }
+
+  function viewLink(href) {
+    var a = el('a', 'editor-back', 'View live page ↗');
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    return a;
   }
 
   // ---- Pages panel ----
@@ -1175,11 +1890,32 @@
   }
 
   function renderPagesPanel() {
-    if (pagesView === 'editor') { renderPageEditor(editingPageItem); return; }
+    if (pagesView === 'editor') { renderEditor('page', editingPageItem); return; }
     renderPagesListView();
   }
 
+  // Built-in pages have a fixed set of fields instead of the free-form editor.
+  // They come from the field manifest, so a page added there is listed by itself.
+  function builtInPages() {
+    var seen = {};
+    return data.fields.filter(function (f) {
+      if (seen[f.page] || f.page === 'Homepage' || menuItemFor(f.page) !== 'Pages') return false;
+      seen[f.page] = true;
+      return true;
+    }).map(function (f) {
+      var path = '/' + f.file.replace(/index\.html$/, '');
+      var record = pagesData.filter(function (p) { return '/' + p.slug + '/' === path; })[0];
+      return { title: f.page, path: path, status: 'published', updatedAt: record && record.updatedAt, form: f.page };
+    });
+  }
+
   function renderPagesListView() {
+    var builtIn = builtInPages();
+    var allPages = builtIn.concat(
+      pagesData.map(function (p) { return Object.assign({ path: '/' + p.slug + '/' }, p); })
+        .filter(function (p) { return !builtIn.some(function (b) { return b.path === p.path; }); })
+        .sort(function (a, b) { return new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0); })
+    );
     pagesPanel.innerHTML = '';
 
     var toolbar = document.createElement('div');
@@ -1198,8 +1934,7 @@
 
     function applyFilter() {
       var term = search.value.trim().toLowerCase();
-      return pagesData.filter(function (p) { return !term || p.title.toLowerCase().indexOf(term) !== -1; })
-        .slice().sort(function (a, b) { return new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0); });
+      return allPages.filter(function (p) { return !term || p.title.toLowerCase().indexOf(term) !== -1; });
     }
 
     function drawTable() {
@@ -1208,7 +1943,7 @@
       if (!list.length) {
         var empty = document.createElement('p');
         empty.className = 'posts-empty';
-        empty.textContent = pagesData.length ? 'No pages match your search.' : 'No pages yet — click "+ New Page" to build your first one.';
+        empty.textContent = 'No pages match your search.';
         tableWrap.appendChild(empty);
         return;
       }
@@ -1223,16 +1958,10 @@
         titleTd.className = 'post-title-cell';
         if (p.status === 'published') {
           var link = document.createElement('a');
-          link.href = '/' + p.slug + '/'; link.target = '_blank'; link.rel = 'noreferrer'; link.textContent = p.title;
+          link.href = p.path; link.target = '_blank'; link.rel = 'noreferrer'; link.textContent = p.title;
           titleTd.appendChild(link);
         } else {
           titleTd.textContent = p.title;
-        }
-        if (p.external) {
-          var pageBadge = document.createElement('span');
-          pageBadge.style.cssText = 'margin-left:8px;font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;';
-          pageBadge.textContent = '(legacy page)';
-          titleTd.appendChild(pageBadge);
         }
         tr.appendChild(titleTd);
 
@@ -1241,7 +1970,7 @@
         tr.appendChild(statusTd);
 
         var urlTd = document.createElement('td');
-        urlTd.textContent = '/' + p.slug + '/';
+        urlTd.textContent = p.path;
         tr.appendChild(urlTd);
 
         var dateTd = document.createElement('td');
@@ -1251,7 +1980,11 @@
         var actionsTd = document.createElement('td');
         var actionsWrap = document.createElement('div');
         actionsWrap.className = 'row-actions';
-        if (!p.external) {
+        if (p.form) {
+          var formBtn = el('button', '', 'Edit');
+          formBtn.addEventListener('click', function () { selectPage(p.form); });
+          actionsWrap.appendChild(formBtn);
+        } else if (!p.external) {
           var editBtn = document.createElement('button');
           editBtn.type = 'button'; editBtn.textContent = 'Edit';
           editBtn.addEventListener('click', function () { editingPageItem = p; pagesView = 'editor'; renderPagesPanel(); });
@@ -1272,11 +2005,6 @@
             });
           });
           actionsWrap.appendChild(editBtn); actionsWrap.appendChild(delBtn);
-        } else {
-          var pageNote = document.createElement('span');
-          pageNote.style.cssText = 'font-size:12px;color:var(--muted)';
-          pageNote.textContent = 'Edit via SEO Landing Page tab';
-          actionsWrap.appendChild(pageNote);
         }
         actionsTd.appendChild(actionsWrap);
         tr.appendChild(actionsTd);
@@ -1291,209 +2019,559 @@
     drawTable();
   }
 
-  function renderPageEditor(page) {
-    pagesPanel.innerHTML = '';
-    var isNew = !page;
-    var state = isNew ? {
-      title: '', slug: '', metaTitle: '', metaDescription: '', eyebrow: '', lead: '',
-      heroImage: '', body: '', ctaHeading: '', ctaSubtext: '',
-    } : Object.assign({}, page);
-    var originalSlug = isNew ? null : page.slug;
+  // ---- Case Studies panel ----
 
-    var backBtn = document.createElement('button');
-    backBtn.type = 'button'; backBtn.className = 'editor-back'; backBtn.textContent = '← Back to all pages';
-    backBtn.addEventListener('click', function () { pagesView = 'list'; renderPagesPanel(); });
-    pagesPanel.appendChild(backBtn);
-
-    var grid = document.createElement('div');
-    grid.className = 'editor-grid';
-    pagesPanel.appendChild(grid);
-
-    var main = document.createElement('div');
-    var side = document.createElement('div');
-    side.className = 'editor-side';
-    grid.appendChild(main);
-    grid.appendChild(side);
-
-    var titleGroup = document.createElement('div'); titleGroup.className = 'group';
-    var titleLabel = document.createElement('label'); titleLabel.textContent = 'Page Title';
-    var titleInput = document.createElement('input'); titleInput.type = 'text'; titleInput.value = state.title;
-    var slugPreview = document.createElement('div'); slugPreview.className = 'slug-preview';
-    function updateSlugPreview() { slugPreview.innerHTML = 'URL: <code>/' + (state.slug || 'your-slug') + '/</code>'; }
-    titleInput.addEventListener('input', function () {
-      state.title = titleInput.value;
-      if (isNew) state.slug = slugifyClient(titleInput.value);
-      updateSlugPreview();
-    });
-    updateSlugPreview();
-    titleGroup.appendChild(titleLabel); titleGroup.appendChild(titleInput); titleGroup.appendChild(slugPreview);
-    main.appendChild(titleGroup);
-
-    var heroGroup = document.createElement('div'); heroGroup.className = 'group';
-    var eyebrowLabel = document.createElement('label'); eyebrowLabel.textContent = 'Eyebrow Label (small text above the heading)';
-    var eyebrowInput = document.createElement('input'); eyebrowInput.type = 'text'; eyebrowInput.value = state.eyebrow;
-    eyebrowInput.addEventListener('input', function () { state.eyebrow = eyebrowInput.value; });
-    var leadLabel = document.createElement('label'); leadLabel.textContent = 'Hero Subtext'; leadLabel.style.marginTop = '14px';
-    var leadInput = document.createElement('textarea'); leadInput.value = state.lead;
-    leadInput.addEventListener('input', function () { state.lead = leadInput.value; });
-    heroGroup.appendChild(eyebrowLabel); heroGroup.appendChild(eyebrowInput);
-    heroGroup.appendChild(leadLabel); heroGroup.appendChild(leadInput);
-    main.appendChild(heroGroup);
-
-    var bodyGroup = document.createElement('div'); bodyGroup.className = 'group';
-    var bodyLabel = document.createElement('label'); bodyLabel.textContent = 'Page Content';
-    bodyGroup.appendChild(bodyLabel);
-    var bodyBox = buildRichText(bodyGroup, state.body, true);
-    main.appendChild(bodyGroup);
-
-    var ctaGroup = document.createElement('div'); ctaGroup.className = 'group';
-    var ctaH2 = document.createElement('h2'); ctaH2.textContent = 'Bottom Call-to-Action Banner';
-    ctaGroup.appendChild(ctaH2);
-    var ctaHeadingLabel = document.createElement('label'); ctaHeadingLabel.textContent = 'Heading';
-    var ctaHeadingInput = document.createElement('input'); ctaHeadingInput.type = 'text'; ctaHeadingInput.value = state.ctaHeading;
-    ctaHeadingInput.placeholder = 'Ready to work together?';
-    ctaHeadingInput.addEventListener('input', function () { state.ctaHeading = ctaHeadingInput.value; });
-    var ctaSubtextLabel = document.createElement('label'); ctaSubtextLabel.textContent = 'Subtext'; ctaSubtextLabel.style.marginTop = '14px';
-    var ctaSubtextInput = document.createElement('textarea'); ctaSubtextInput.value = state.ctaSubtext;
-    ctaSubtextInput.addEventListener('input', function () { state.ctaSubtext = ctaSubtextInput.value; });
-    ctaGroup.appendChild(ctaHeadingLabel); ctaGroup.appendChild(ctaHeadingInput);
-    ctaGroup.appendChild(ctaSubtextLabel); ctaGroup.appendChild(ctaSubtextInput);
-    main.appendChild(ctaGroup);
-
-    var seoGroup = document.createElement('div'); seoGroup.className = 'group';
-    var seoH2 = document.createElement('h2'); seoH2.textContent = 'SEO';
-    seoGroup.appendChild(seoH2);
-    var metaTitleLabel = document.createElement('label'); metaTitleLabel.textContent = 'Meta Title';
-    var metaTitleInput = document.createElement('input'); metaTitleInput.type = 'text'; metaTitleInput.value = state.metaTitle;
-    metaTitleInput.addEventListener('input', function () { state.metaTitle = metaTitleInput.value; });
-    var metaDescLabel = document.createElement('label'); metaDescLabel.textContent = 'Meta Description'; metaDescLabel.style.marginTop = '14px';
-    var metaDescInput = document.createElement('textarea'); metaDescInput.value = state.metaDescription;
-    metaDescInput.addEventListener('input', function () { state.metaDescription = metaDescInput.value; });
-    seoGroup.appendChild(metaTitleLabel); seoGroup.appendChild(metaTitleInput);
-    seoGroup.appendChild(metaDescLabel); seoGroup.appendChild(metaDescInput);
-    main.appendChild(seoGroup);
-
-    var heroImgGroup = document.createElement('div'); heroImgGroup.className = 'group';
-    var heroImgLabel = document.createElement('label'); heroImgLabel.textContent = 'Hero Image (optional)';
-    var heroImg = document.createElement('img'); heroImg.className = 'cover-preview';
-    heroImg.src = state.heroImage || '';
-    heroImg.style.display = state.heroImage ? '' : 'none';
-    var heroFileLabel = document.createElement('label'); heroFileLabel.className = 'file-input-label'; heroFileLabel.textContent = 'Upload Image';
-    var heroFileInput = document.createElement('input'); heroFileInput.type = 'file'; heroFileInput.accept = 'image/*';
-    heroFileLabel.appendChild(heroFileInput);
-    var heroStatus = document.createElement('div'); heroStatus.className = 'image-status';
-    heroFileInput.addEventListener('change', function () {
-      if (!heroFileInput.files || !heroFileInput.files[0]) return;
-      if (!state.slug) { heroStatus.textContent = 'Enter a title first so a URL slug exists.'; return; }
-      var file = heroFileInput.files[0];
-      if (file.size > 4 * 1024 * 1024) { heroStatus.textContent = 'File too large (max 4MB).'; return; }
-      var reader = new FileReader();
-      reader.onload = function () {
-        heroStatus.textContent = 'Uploading…';
-        fetch('/api/pages?op=upload-hero', {
-          method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ slug: state.slug, dataUrl: reader.result }),
-        })
-          .then(function (res) {
-            if (res.status === 401) { showLogin(); throw new Error('unauthenticated'); }
-            return res.json().then(function (d) { if (!res.ok) throw new Error(d.error || 'Upload failed.'); return d; });
-          })
-          .then(function (d) {
-            state.heroImage = d.path;
-            heroImg.src = d.path + '?t=' + Date.now();
-            heroImg.style.display = '';
-            heroStatus.textContent = 'Uploaded.';
-          })
-          .catch(function (err) { if (err.message !== 'unauthenticated') heroStatus.textContent = err.message; });
-      };
-      reader.readAsDataURL(file);
-    });
-    heroImgGroup.appendChild(heroImgLabel); heroImgGroup.appendChild(heroImg); heroImgGroup.appendChild(heroFileLabel); heroImgGroup.appendChild(heroStatus);
-    side.appendChild(heroImgGroup);
-
-    var actionsGroup = document.createElement('div'); actionsGroup.className = 'group editor-actions';
-    var statusLine = document.createElement('div');
-    statusLine.style.cssText = 'font-size:12px;color:var(--muted);margin-bottom:4px;';
-    statusLine.textContent = isNew ? 'Not saved yet.' : ('Status: ' + state.status + (state.updatedAt ? ' · Updated ' + new Date(state.updatedAt).toLocaleString() : ''));
-    actionsGroup.appendChild(statusLine);
-
-    function doSave(action) {
-      if (!state.title.trim()) { showBanner('A title is required.', true); return; }
-      state.body = bodyBox.innerHTML;
-      var payload = {
-        page: {
-          slug: state.slug, title: state.title, metaTitle: state.metaTitle, metaDescription: state.metaDescription,
-          eyebrow: state.eyebrow, lead: state.lead, heroImage: state.heroImage, body: state.body,
-          ctaHeading: state.ctaHeading, ctaSubtext: state.ctaSubtext,
-        },
-        action: action,
-        originalSlug: originalSlug,
-      };
-      fetch('/api/pages?op=save', {
-        method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
-        .then(function (res) {
-          if (res.status === 401) { showLogin(); throw new Error('unauthenticated'); }
-          return res.json().then(function (d) { if (!res.ok) throw new Error(d.error || 'Save failed.'); return d; });
-        })
-        .then(function (d) {
-          showBanner('Saved.');
-          editingPageItem = d.page;
-          pagesView = 'editor';
-          renderPageEditor(d.page);
-        })
-        .catch(function (err) { if (err.message !== 'unauthenticated') showBanner(err.message, true); });
-    }
-
-    var draftBtn = document.createElement('button'); draftBtn.type = 'button'; draftBtn.className = 'btn-draft'; draftBtn.textContent = 'Save as Draft';
-    draftBtn.addEventListener('click', function () { doSave('draft'); });
-    var publishBtn = document.createElement('button'); publishBtn.type = 'button'; publishBtn.className = 'btn-publish'; publishBtn.textContent = 'Publish';
-    publishBtn.addEventListener('click', function () { doSave('publish'); });
-    actionsGroup.appendChild(draftBtn); actionsGroup.appendChild(publishBtn);
-
-    if (!isNew) {
-      var deleteBtn = document.createElement('button'); deleteBtn.type = 'button'; deleteBtn.className = 'btn-delete-post'; deleteBtn.textContent = 'Delete Page';
-      deleteBtn.addEventListener('click', function () {
-        confirmModal('Delete this page?', 'This removes its live page and cannot be undone.', function () {
-          fetch('/api/pages?op=delete', {
-            method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ slug: state.slug }),
-          })
-            .then(function (res) {
-              if (res.status === 401) { showLogin(); throw new Error('unauthenticated'); }
-              return res.json().then(function (d) { if (!res.ok) throw new Error(d.error || 'Delete failed.'); return d; });
-            })
-            .then(function () { showBanner('Page deleted.'); pagesView = 'list'; loadPagesList(); })
-            .catch(function (err) { if (err.message !== 'unauthenticated') showBanner(err.message, true); });
-        });
+  function loadCasesList() {
+    casesPanel.innerHTML = '';
+    casesPanel.appendChild(el('div', 'loading', 'Loading case studies…'));
+    api('/api/case-studies?op=list')
+      .then(function (d) { renderCasesList(d.caseStudies); })
+      .catch(function (err) {
+        casesPanel.innerHTML = '';
+        casesPanel.appendChild(el('div', 'posts-empty', err.message));
       });
-      actionsGroup.appendChild(deleteBtn);
-    }
-
-    side.appendChild(actionsGroup);
   }
 
-  function selectPage(pageName) {
-    currentPage = pageName;
-    Array.prototype.forEach.call(sidebar.querySelectorAll('button'), function (b) {
-      b.classList.toggle('active', b.dataset.page === pageName);
+  function deleteCase(item) {
+    confirmModal('Delete this case study?', 'This removes its live page and cannot be undone.', function () {
+      api('/api/case-studies?op=delete', { slug: item.slug })
+        .then(function () { showBanner('Case study deleted.'); loadCasesList(); })
+        .catch(reportError);
     });
+  }
+
+  function renderCasesList(items) {
+    casesPanel.innerHTML = '';
+    var toolbar = el('div', 'posts-toolbar');
+    var newBtn = el('button', 'btn-new-post', '+ New Case Study');
+    newBtn.addEventListener('click', function () { renderEditor('caseStudy', null); });
+    toolbar.appendChild(newBtn);
+    casesPanel.appendChild(toolbar);
+    if (!items.length) { casesPanel.appendChild(el('div', 'posts-empty', 'No case studies yet.')); return; }
+
+    var table = el('table', 'posts-table');
+    var head = el('tr');
+    ['Title', 'Client', 'Status', ''].forEach(function (h) { head.appendChild(el('th', '', h)); });
+    table.appendChild(head);
+    items.forEach(function (item) {
+      var row = el('tr');
+      row.appendChild(el('td', 'post-title-cell', item.title));
+      row.appendChild(el('td', '', item.clientName || '—'));
+      var statusCell = el('td');
+      statusCell.appendChild(statusBadgeEl(item.status));
+      row.appendChild(statusCell);
+      var actions = el('div', 'row-actions');
+      var editBtn = el('button', '', 'Edit');
+      editBtn.addEventListener('click', function () { renderEditor('caseStudy', item); });
+      var delBtn = el('button', 'danger', 'Delete');
+      delBtn.addEventListener('click', function () { deleteCase(item); });
+      actions.appendChild(editBtn);
+      actions.appendChild(delBtn);
+      var actionCell = el('td');
+      actionCell.appendChild(actions);
+      row.appendChild(actionCell);
+      table.appendChild(row);
+    });
+    casesPanel.appendChild(table);
+  }
+
+  // ---- Excel export ----
+  // A small .xlsx writer. Unlike CSV, text cells keep +977 phone numbers intact and
+  // can never run as formulas, which matters because strangers type this data.
+
+  function crc32(bytes) {
+    var crc = -1;
+    for (var i = 0; i < bytes.length; i++) {
+      crc ^= bytes[i];
+      for (var k = 0; k < 8; k++) crc = (crc >>> 1) ^ (crc & 1 ? 0xEDB88320 : 0);
+    }
+    return (crc ^ -1) >>> 0;
+  }
+
+  // Uncompressed zip, which is all an .xlsx container needs.
+  function zipBlob(files, type) {
+    var encoder = new TextEncoder();
+    var parts = [], directory = [], offset = 0, directorySize = 0;
+    function record(size, fields) {
+      var view = new DataView(new ArrayBuffer(size));
+      fields.forEach(function (f) { view['setUint' + f[1] * 8](f[0], f[2], true); });
+      return new Uint8Array(view.buffer);
+    }
+    files.forEach(function (file) {
+      var name = encoder.encode(file.name), body = encoder.encode(file.text), crc = crc32(body);
+      var common = function (at) {
+        return [[at, 2, 20], [at + 2, 2, 0x0800], [at + 8, 2, 0x21], [at + 10, 4, crc], [at + 14, 4, body.length], [at + 18, 4, body.length], [at + 22, 2, name.length]];
+      };
+      var local = record(30, [[0, 4, 0x04034b50]].concat(common(4)));
+      var central = record(46, [[0, 4, 0x02014b50], [4, 2, 20], [42, 4, offset]].concat(common(6)));
+      parts.push(local, name, body);
+      directory.push(central, name);
+      offset += local.length + name.length + body.length;
+      directorySize += central.length + name.length;
+    });
+    var end = record(22, [[0, 4, 0x06054b50], [8, 2, files.length], [10, 2, files.length], [12, 4, directorySize], [16, 4, offset]]);
+    return new Blob(parts.concat(directory, [end]), { type: type });
+  }
+
+  // columns: [{ title, width, value(row), date?, wrap? }]
+  function xlsxBlob(sheetName, columns, rows) {
+    var XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+    var MAIN = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+    var REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+    var PKG = 'http://schemas.openxmlformats.org/package/2006/';
+    function esc(v) {
+      return escapeHtml(String(v === null || v === undefined ? '' : v).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g, '')).replace(/"/g, '&quot;');
+    }
+    function textCell(ref, value, style) {
+      return '<c r="' + ref + '" s="' + style + '" t="inlineStr"><is><t xml:space="preserve">' + esc(value) + '</t></is></c>';
+    }
+    function dateCell(ref, iso) {
+      var d = new Date(iso);
+      var serial = (d.getTime() - d.getTimezoneOffset() * 60000) / 86400000 + 25569; // Excel day number, local time
+      return '<c r="' + ref + '" s="2"><v>' + serial + '</v></c>';
+    }
+    var letters = columns.map(function (_c, i) { return String.fromCharCode(65 + i); });
+    var last = letters[letters.length - 1] + (rows.length + 1);
+    var body = '<row r="1">' + columns.map(function (c, i) { return textCell(letters[i] + '1', c.title, 1); }).join('') + '</row>' +
+      rows.map(function (row, r) {
+        return '<row r="' + (r + 2) + '">' + columns.map(function (c, i) {
+          var ref = letters[i] + (r + 2);
+          return c.date ? dateCell(ref, c.value(row)) : textCell(ref, c.value(row), c.wrap ? 3 : 4);
+        }).join('') + '</row>';
+      }).join('');
+    var top = '<alignment vertical="top"/>';
+    return zipBlob([
+      { name: '[Content_Types].xml', text: XML + '<Types xmlns="' + PKG + 'content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>' },
+      { name: '_rels/.rels', text: XML + '<Relationships xmlns="' + PKG + 'relationships"><Relationship Id="rId1" Type="' + REL + '/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+      { name: 'xl/workbook.xml', text: XML + '<workbook xmlns="' + MAIN + '" xmlns:r="' + REL + '"><sheets><sheet name="' + esc(sheetName) + '" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">\'' + esc(sheetName) + '\'!$A$1:$' + last.replace(/\d+/, '$$$&') + '</definedName></definedNames></workbook>' },
+      { name: 'xl/_rels/workbook.xml.rels', text: XML + '<Relationships xmlns="' + PKG + 'relationships"><Relationship Id="rId1" Type="' + REL + '/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + REL + '/styles" Target="styles.xml"/></Relationships>' },
+      { name: 'xl/styles.xml', text: XML + '<styleSheet xmlns="' + MAIN + '"><numFmts count="1"><numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd\\ hh:mm"/></numFmts>' +
+        '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts>' +
+        '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1C2A6B"/></patternFill></fill></fills>' +
+        '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+        '<cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>' +
+        '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="left" vertical="top"/></xf>' +
+        '<xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+        '<xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1">' + top + '</xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>' },
+      { name: 'xl/worksheets/sheet1.xml', text: XML + '<worksheet xmlns="' + MAIN + '"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>' +
+        columns.map(function (c, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + c.width + '" customWidth="1"/>'; }).join('') +
+        '</cols><sheetData>' + body + '</sheetData><autoFilter ref="A1:' + last + '"/></worksheet>' },
+    ], 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  }
+
+  function downloadBlob(blob, fileName) {
+    var a = el('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = fileName;
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  // The screen shows the newest messages; the download fetches every page.
+  function fetchAllMessages(soFar) {
+    return api('/api/cms?op=messages&offset=' + soFar.length).then(function (d) {
+      var all = soFar.concat(d.messages);
+      return d.hasMore ? fetchAllMessages(all) : all;
+    });
+  }
+
+  function downloadMessages(btn) {
+    btn.disabled = true;
+    btn.textContent = 'Preparing…';
+    fetchAllMessages([]).then(function (messages) {
+      var get = function (key) { return function (m) { return m[key]; }; };
+      downloadBlob(xlsxBlob('Messages', [
+        { title: 'Received', width: 17, date: true, value: get('created_at') },
+        { title: 'Name', width: 22, value: get('name') },
+        { title: 'Email', width: 30, value: get('email') },
+        { title: 'Phone', width: 19, value: get('phone') },
+        { title: 'Website', width: 26, value: get('website') },
+        { title: 'Message', width: 70, wrap: true, value: get('message') },
+        { title: 'Sent from page', width: 16, value: get('source') },
+        { title: 'Status', width: 10, value: function (m) { return m.is_read ? 'Read' : 'Unread'; } },
+      ], messages), 'messages-' + new Date().toISOString().slice(0, 10) + '.xlsx');
+      showBanner('Downloaded ' + messages.length + (messages.length === 1 ? ' message.' : ' messages.'));
+    }).catch(reportError).then(function () {
+      btn.disabled = false;
+      btn.textContent = 'Download Excel file';
+    });
+  }
+
+  // ---- Messages panel ----
+
+  function loadMessages() {
+    messagesPanel.innerHTML = '';
+    if (cmsState === 'github' || cmsState === 'schema-missing') {
+      messagesPanel.appendChild(el('div', 'posts-empty', 'Messages appear here once Supabase is connected. Until then they arrive by email only.'));
+      return;
+    }
+    messagesPanel.appendChild(el('div', 'loading', 'Loading messages…'));
+    api('/api/cms?op=messages')
+      .then(function (d) { renderMessages(d.messages); })
+      .catch(function (err) {
+        messagesPanel.innerHTML = '';
+        messagesPanel.appendChild(el('div', 'posts-empty', err.message));
+      });
+  }
+
+  function renderMessages(messages) {
+    messagesPanel.innerHTML = '';
+    setUnread(messages.filter(function (m) { return !m.is_read; }).length);
+    if (!messages.length) { messagesPanel.appendChild(el('div', 'posts-empty', 'No messages yet.')); return; }
+    var toolbar = el('div', 'posts-toolbar');
+    var excelBtn = el('button', 'btn-new-post', 'Download Excel file');
+    excelBtn.addEventListener('click', function () { downloadMessages(excelBtn); });
+    toolbar.appendChild(excelBtn);
+    messagesPanel.appendChild(toolbar);
+    // Everything below is typed by strangers: only ever set it as text.
+    messages.forEach(function (m) {
+      var card = el('div', 'group message-card' + (m.is_read ? '' : ' unread'));
+      card.appendChild(el('h2', '', m.name));
+      var meta = el('div', 'message-meta');
+      var mail = el('a', '', m.email);
+      mail.href = 'mailto:' + encodeURIComponent(m.email).replace(/%40/g, '@');
+      meta.appendChild(mail);
+      meta.appendChild(document.createTextNode(
+        [''].concat([m.phone, m.website, new Date(m.created_at).toLocaleString(), 'from ' + (m.source || '/')].filter(Boolean)).join(' · ')
+      ));
+      card.appendChild(meta);
+      card.appendChild(el('p', 'message-text', m.message));
+      var actions = el('div', 'row-actions');
+      var readBtn = el('button', '', m.is_read ? 'Mark as unread' : 'Mark as read');
+      readBtn.addEventListener('click', function () {
+        api('/api/cms?op=message-read', { id: m.id, isRead: !m.is_read })
+          .then(function () { m.is_read = !m.is_read; renderMessages(messages); })
+          .catch(reportError);
+      });
+      var delBtn = el('button', 'danger', 'Delete');
+      delBtn.addEventListener('click', function () {
+        confirmModal('Delete this message?', 'This cannot be undone.', function () {
+          api('/api/cms?op=message-delete', { id: m.id })
+            .then(function () { renderMessages(messages.filter(function (x) { return x !== m; })); })
+            .catch(reportError);
+        });
+      });
+      actions.appendChild(readBtn);
+      actions.appendChild(delBtn);
+      card.appendChild(actions);
+      messagesPanel.appendChild(card);
+    });
+  }
+
+  // ---- Media library ----
+
+  function needsSupabase(panel, what) {
+    if (cmsState === 'supabase') return false;
+    panel.appendChild(el('div', 'posts-empty', what + ' once Supabase is connected and your content is imported.'));
+    return true;
+  }
+
+  function loadMedia() {
+    mediaPanel.innerHTML = '';
+    if (needsSupabase(mediaPanel, 'Uploaded images appear here')) return;
+    api('/api/cms?op=media').then(function (d) { renderMedia(d.media); }).catch(reportError);
+  }
+
+  function renderMedia(media) {
+    mediaPanel.innerHTML = '';
+    var toolbar = el('div', 'posts-toolbar');
+    toolbar.appendChild(filePicker('+ Upload image', function (file) {
+      showBanner('Uploading…');
+      uploadMedia(file).then(function () { showBanner('Uploaded.'); loadMedia(); }).catch(reportError);
+    }));
+    mediaPanel.appendChild(toolbar);
+    if (!media.length) { mediaPanel.appendChild(el('div', 'posts-empty', 'No uploads yet.')); return; }
+    var gridEl = el('div', 'media-grid');
+    media.forEach(function (m) {
+      var tile = mediaTile(m, 'div');
+      tile.appendChild(el('div', 'message-meta', Math.max(1, Math.round(m.size / 1024)) + ' KB'));
+      var actions = el('div', 'row-actions');
+      var copyBtn = el('button', '', 'Copy URL');
+      copyBtn.addEventListener('click', function () {
+        navigator.clipboard.writeText(m.url).then(function () { showBanner('Copied.'); }, function () { showBanner('Could not copy.', true); });
+      });
+      var delBtn = el('button', 'danger', 'Delete');
+      delBtn.addEventListener('click', function () {
+        confirmModal('Delete this image?', 'Any page still using it will show a broken image. This cannot be undone.', function () {
+          api('/api/cms?op=media-delete', { path: m.path }).then(loadMedia).catch(reportError);
+        });
+      });
+      actions.appendChild(copyBtn);
+      if (m.path.indexOf('site/') !== 0) actions.appendChild(delBtn); // backups of website images are kept
+      tile.appendChild(actions);
+      gridEl.appendChild(tile);
+    });
+    mediaPanel.appendChild(gridEl);
+  }
+
+  // ---- History and backup ----
+  var COLLECTION_NAMES = { posts: 'Blog post', pages: 'Page', caseStudies: 'Case study', siteContent: 'Page text' };
+
+  function loadHistory() {
+    historyPanel.innerHTML = '';
+    var backup = el('div', 'group');
+    backup.appendChild(el('h2', '', 'Backup'));
+    backup.appendChild(el('p', 'hint', 'Download all posts, pages, case studies, page text and messages as one file. It contains private messages, so store it safely.'));
+    var backupBtn = el('button', 'btn-save', 'Download backup');
+    backupBtn.style.marginTop = '12px';
+    backupBtn.addEventListener('click', function () {
+      api('/api/cms?op=export').then(function (d) {
+        downloadBlob(new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' }), 'portfolio-backup-' + new Date().toISOString().slice(0, 10) + '.json');
+      }).catch(reportError);
+    });
+    backup.appendChild(backupBtn);
+    historyPanel.appendChild(backup);
+    var storage = el('div', 'group');
+    storage.appendChild(el('h2', '', 'Where your content is stored'));
+    historyPanel.insertBefore(storage, backup);
+    api('/api/cms?op=storage').then(function (d) { renderStorage(storage, d); }).catch(function (err) {
+      storage.appendChild(el('p', 'error', 'Could not check: ' + err.message));
+    });
+    if (needsSupabase(historyPanel, 'Earlier versions are kept here')) return;
+    api('/api/cms?op=history').then(function (d) { renderHistory(d.revisions); }).catch(reportError);
+  }
+
+  // Copies the website's own images to Supabase, a few per request. If this is
+  // interrupted, the daily job finishes it.
+  function copyImages() {
+    return api('/api/cms?op=backup-images', {}).then(function (d) {
+      if (!d.remaining) { showBanner('All ' + d.total + ' website images are backed up in Supabase.'); return; }
+      showBanner('Copying images to Supabase: ' + (d.total - d.remaining) + ' of ' + d.total + '…');
+      return copyImages();
+    });
+  }
+
+  function renderStorage(card, d) {
+    if (d.state !== 'supabase') {
+      card.appendChild(el('p', 'hint', 'Not in Supabase yet. Posts, pages and case studies are saved as files in your GitHub repository.'));
+      return;
+    }
+    card.appendChild(el('p', 'hint', 'Connected to Supabase. It holds:'));
+    var table = el('table', 'posts-table');
+    [['Blog posts', d.counts.posts], ['Pages', d.counts.pages], ['Case studies', d.counts.case_studies], ['Messages', d.counts.messages],
+      ['Images uploaded in this admin', d.counts.uploads], ['Website images backed up', (d.images.total - d.images.missing) + ' of ' + d.images.total], ['Page texts matching the live site', (d.text.total - d.text.outdated) + ' of ' + d.text.total]].forEach(function (r) {
+      var row = el('tr');
+      row.appendChild(el('td', '', r[0]));
+      row.appendChild(el('td', '', r[1] === 1000 ? '1000 or more' : String(r[1])));
+      table.appendChild(row);
+    });
+    card.appendChild(table);
+    if (d.text.outdated) {
+      var btn = el('button', 'btn-save', 'Copy current page text to Supabase');
+      btn.style.marginTop = '12px';
+      btn.addEventListener('click', function () {
+        btn.disabled = true;
+        api('/api/cms?op=sync-text', {}).then(function () { showBanner('Copied.'); loadHistory(); }).catch(function (err) { btn.disabled = false; reportError(err); });
+      });
+      card.appendChild(btn);
+    }
+    if (d.images.missing) {
+      var imgBtn = el('button', 'btn-save', 'Back up missing images');
+      imgBtn.style.marginTop = '12px';
+      imgBtn.addEventListener('click', function () {
+        imgBtn.disabled = true;
+        copyImages().then(loadHistory).catch(function (err) { imgBtn.disabled = false; reportError(err); });
+      });
+      card.appendChild(imgBtn);
+    }
+    card.appendChild(el('p', 'hint', 'Page text and website images are also copied automatically every day. The page designs and videos stay in your GitHub repository.'));
+  }
+
+  function renderHistory(revisions) {
+    if (!revisions.length) { historyPanel.appendChild(el('div', 'posts-empty', 'No earlier versions yet. One is kept each time you change or delete something.')); return; }
+    var table = el('table', 'posts-table');
+    var head = el('tr');
+    ['Replaced on', 'Type', 'Item', ''].forEach(function (h) { head.appendChild(el('th', '', h)); });
+    table.appendChild(head);
+    revisions.forEach(function (rev) {
+      var row = el('tr');
+      row.appendChild(el('td', '', new Date(rev.created_at).toLocaleString()));
+      row.appendChild(el('td', '', COLLECTION_NAMES[rev.collection] || rev.collection));
+      row.appendChild(el('td', 'post-title-cell', rev.title));
+      var cell = el('td');
+      var actions = el('div', 'row-actions');
+      var openBtn = el('button', '', 'Open this version');
+      openBtn.addEventListener('click', function () { openRevision(rev.id); });
+      actions.appendChild(openBtn);
+      cell.appendChild(actions);
+      row.appendChild(cell);
+      table.appendChild(row);
+    });
+    historyPanel.appendChild(table);
+  }
+
+  // Older content opens in the normal editor, so it is reviewed before it is saved.
+  function openRevision(id) {
+    api('/api/cms?op=revision&id=' + id).then(function (d) {
+      var rev = d.revision;
+      if (rev.collection === 'siteContent') { restoreText(rev); return; }
+      var kind = { posts: 'post', pages: 'page', caseStudies: 'caseStudy' }[rev.collection];
+      var cfg = EDITORS[kind];
+      return api(cfg.url + '?op=list').then(function (list) {
+        var current = list[rev.collection].filter(function (x) { return x.slug === rev.slug; })[0] || null;
+        selectPage({ post: 'Blog Posts', page: 'Pages', caseStudy: 'Case Studies' }[kind], true);
+        renderEditor(kind, current, rev.item);
+        showBanner('This is the older version. Publish or save to restore it.');
+      });
+    }).catch(reportError);
+  }
+
+  function restoreText(rev) {
+    var modal = openModal('Restore this text?', true);
+    modal.card.appendChild(el('p', '', rev.title));
+    var box = el('textarea', 'html-box');
+    box.readOnly = true;
+    box.value = rev.item.value;
+    box.style.minHeight = '180px';
+    modal.card.appendChild(box);
+    modal.addActions('Restore and publish', function () {
+      var values = {};
+      values[rev.slug] = rev.item.value;
+      api('/api/save', { values: values }).then(function (d) {
+        modal.close();
+        data.values[rev.slug] = rev.item.value;
+        showBanner(d.warning || 'Restored. The site will redeploy in a minute or two.', !!d.warning);
+        loadHistory();
+      }).catch(reportError);
+    });
+  }
+
+  // ---- Supabase setup notice ----
+  var cmsState = null;
+
+  function setUnread(count) {
+    var btn = sidebar.querySelector('[data-page="Messages"]');
+    if (!btn) return;
+    btn.textContent = 'Messages';
+    if (count) btn.appendChild(el('span', 'badge', count > 99 ? '99+' : String(count)));
+  }
+
+  // Problems that would stop publishing or scheduling, shown on every screen.
+  function renderHealth(d) {
+    healthNotice.innerHTML = '';
+    function note(text) { healthNotice.appendChild(el('div', '', text)); }
+    var days = d.github.expiresAt ? Math.floor((new Date(d.github.expiresAt) - Date.now()) / 86400000) : null;
+    if (!d.github.ok) {
+      note('The website cannot reach GitHub (' + d.github.error + '), so publishing and scheduled posts will not work. The usual cause is an expired GITHUB_TOKEN: create a new one on GitHub, replace it in Vercel and redeploy.');
+    } else if (days !== null && days <= 21) {
+      note('Your GitHub token expires on ' + nepalDay(d.github.expiresAt) + '. Replace GITHUB_TOKEN in Vercel before then, or publishing and scheduled posts will stop.');
+    }
+    if (d.lastRun && !d.lastRun.ok) note('Scheduled publishing failed on ' + new Date(d.lastRun.at).toLocaleString() + ': ' + d.lastRun.error);
+    if (d.overdue.length) {
+      note('Not published on the scheduled date: ' + d.overdue.map(function (p) { return p.title; }).join(', ') + '.');
+      var btn = el('button', 'btn-save', 'Publish now');
+      btn.addEventListener('click', function () {
+        leaveSafely(function () {
+          btn.disabled = true;
+          api('/api/posts?op=bulk', { slugs: d.overdue.map(function (p) { return p.slug; }), action: 'publish' })
+            .then(function () { showBanner('Published. The site will redeploy in a minute or two.'); selectPage('Blog Posts'); return loadCmsState(); })
+            .catch(function (err) { btn.disabled = false; reportError(err); });
+        });
+      });
+      healthNotice.appendChild(btn);
+    }
+    healthNotice.classList.toggle('hidden', !healthNotice.childNodes.length);
+  }
+
+  function loadCmsState() {
+    return api('/api/cms?op=status').then(function (d) {
+      cmsState = d.state;
+      setUnread(d.unread);
+      renderHealth(d);
+      setupNotice.innerHTML = '';
+      setupNotice.classList.toggle('hidden', cmsState === 'supabase' || cmsState === 'github');
+      if (cmsState === 'schema-missing') {
+        setupNotice.textContent = 'Supabase is connected, but its tables are missing. Run supabase/schema.sql in the Supabase SQL Editor, then reload this page. Content is still saved to GitHub.';
+      } else if (cmsState === 'needs-import') {
+        setupNotice.appendChild(el('div', '', 'Supabase is ready. Import your existing posts, pages, case studies and page text to start using it. Nothing on the live site changes.'));
+        var btn = el('button', 'btn-save', 'Import content');
+        btn.addEventListener('click', function () {
+          btn.disabled = true;
+          btn.textContent = 'Importing…';
+          api('/api/cms?op=import', {})
+            .then(function (r) {
+              showBanner('Imported ' + r.counts.posts + ' posts, ' + r.counts.pages + ' pages and ' + r.counts.caseStudies + ' case studies.');
+              return loadCmsState().then(copyImages);
+            })
+            .catch(function (err) { btn.disabled = false; btn.textContent = 'Import content'; reportError(err); });
+        });
+        setupNotice.appendChild(btn);
+      }
+    }).catch(function (err) {
+      if (err.message === 'unauthenticated') return;
+      setupNotice.textContent = 'Could not reach Supabase: ' + err.message;
+      setupNotice.classList.remove('hidden');
+    });
+  }
+
+  // ---- Menu ----
+  var MENU = ['Homepage', 'Pages', 'Blog Posts', 'Case Studies', 'Media', null, 'Messages', 'History & Backup'];
+
+  // Which menu item a screen belongs to. Any other page form lives under Pages.
+  function menuItemFor(screen) {
+    if (MENU.indexOf(screen) !== -1) return screen;
+    if (screen === 'Images' || screen === 'Media Library') return 'Media';
+    return screen.indexOf('Article') === 0 ? 'Blog Posts' : 'Pages';
+  }
+
+  function renderMediaTabs(active) {
+    mediaTabs.innerHTML = '';
+    [['Media Library', 'Uploads'], ['Images', 'Photo and logos']].forEach(function (t) {
+      var tab = el('button', t[0] === active ? 'active' : '', t[1]);
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-selected', String(t[0] === active));
+      tab.addEventListener('click', function () { selectPage(t[0]); });
+      mediaTabs.appendChild(tab);
+    });
+  }
+
+  // `skipLoad` shows the panel without fetching its list (an editor is about to fill it).
+  function selectPage(pageName, skipLoad) {
+    if (pageName === 'Media') pageName = cmsState === 'supabase' ? 'Media Library' : 'Images';
+    var menuItem = menuItemFor(pageName);
+    currentPage = pageName;
+    currentEditor = null;
+    controllers = {};
+    postsView = pagesView = 'list';
+    Array.prototype.forEach.call(sidebar.querySelectorAll('button'), function (b) {
+      b.classList.toggle('active', b.dataset.page === menuItem);
+    });
+    mediaTabs.classList.toggle('hidden', menuItem !== 'Media');
+    if (menuItem === 'Media') renderMediaTabs(pageName);
+    window.scrollTo(0, 0);
     formGroups.classList.add('hidden');
     imagesPanel.classList.add('hidden');
     postsPanel.classList.add('hidden');
     pagesPanel.classList.add('hidden');
+    casesPanel.classList.add('hidden');
+    messagesPanel.classList.add('hidden');
+    mediaPanel.classList.add('hidden');
+    historyPanel.classList.add('hidden');
+    saveBtn.style.display = 'none';
     previewBtn.style.display = 'none';
     if (pageName === 'Images') {
       imagesPanel.classList.remove('hidden');
     } else if (pageName === 'Blog Posts') {
       postsPanel.classList.remove('hidden');
-      loadPostsList();
+      if (!skipLoad) loadPostsList();
     } else if (pageName === 'Pages') {
       pagesPanel.classList.remove('hidden');
-      loadPagesList();
+      if (!skipLoad) loadPagesList();
+    } else if (pageName === 'Case Studies') {
+      casesPanel.classList.remove('hidden');
+      if (!skipLoad) loadCasesList();
+    } else if (pageName === 'Media Library') {
+      mediaPanel.classList.remove('hidden');
+      loadMedia();
+    } else if (pageName === 'History & Backup') {
+      historyPanel.classList.remove('hidden');
+      loadHistory();
+    } else if (pageName === 'Messages') {
+      messagesPanel.classList.remove('hidden');
+      loadMessages();
     } else {
       formGroups.classList.remove('hidden');
+      saveBtn.style.display = '';
       previewBtn.style.display = '';
       renderPageForm(pageName);
     }
@@ -1501,33 +2579,25 @@
 
   function renderSidebar() {
     sidebar.innerHTML = '';
-    pages.forEach(function (pageName) {
+    MENU.forEach(function (pageName) {
+      if (!pageName) { sidebar.appendChild(el('hr')); return; }
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.textContent = pageName;
       btn.dataset.page = pageName;
-      btn.addEventListener('click', function () { selectPage(pageName); });
+      btn.addEventListener('click', function () { leaveSafely(function () { selectPage(pageName); }); });
       sidebar.appendChild(btn);
     });
   }
 
   function render(payload) {
     data = payload;
-    originalValues = Object.assign({}, payload.values);
     controllers = {};
-
-    pages = [];
-    payload.fields.forEach(function (f) {
-      if (pages.indexOf(f.page) === -1) pages.push(f.page);
-    });
-    pages.push('Blog Posts');
-    pages.push('Pages');
-    if (payload.imageFields && payload.imageFields.length) pages.push('Images');
 
     renderSidebar();
     renderImagesPanel();
     loadingMsg.classList.add('hidden');
-    selectPage(pages[0]);
+    selectPage(MENU[0]);
   }
 
   function collectChangedValues() {
@@ -1536,7 +2606,7 @@
       var ctrl = controllers[f.id];
       if (!ctrl) return;
       var val = ctrl.getValue();
-      if (val !== (originalValues[f.id] || '')) changed[f.id] = val;
+      if (val !== originalValues[f.id]) changed[f.id] = val;
     });
     return changed;
   }
@@ -1555,9 +2625,11 @@
       .then(function (payload) {
         showApp();
         render(payload);
+        loadCmsState();
       })
       .catch(function (err) {
         if (err.message !== 'unauthenticated') {
+          showApp(); // both views start hidden, so without this an error is a blank page
           loadingMsg.textContent = 'Failed to load content: ' + err.message;
         }
       });
@@ -1589,9 +2661,13 @@
   });
 
   logoutBtn.addEventListener('click', function () {
-    fetch('/api/logout', { method: 'POST', credentials: 'same-origin' }).finally(function () {
-      closePreview();
-      showLogin();
+    leaveSafely(function () {
+      currentEditor = null;
+      controllers = {};
+      fetch('/api/logout', { method: 'POST', credentials: 'same-origin' }).finally(function () {
+        closePreview();
+        showLogin();
+      });
     });
   });
 
@@ -1613,9 +2689,10 @@
         if (res.status === 401) { showLogin(); throw new Error('unauthenticated'); }
         return res.json().then(function (d) { if (!res.ok) throw new Error(d.error || 'Save failed.'); return d; });
       })
-      .then(function () {
-        Object.keys(changed).forEach(function (id) { originalValues[id] = changed[id]; });
-        showBanner('Saved. The site will redeploy in a minute or two.');
+      .then(function (d) {
+        Object.keys(changed).forEach(function (id) { originalValues[id] = data.values[id] = changed[id]; });
+        if (d.warning) showBanner(d.warning, true);
+        else showBanner('Saved. The site will redeploy in a minute or two.');
       })
       .catch(function (err) {
         if (err.message !== 'unauthenticated') showBanner(err.message, true);

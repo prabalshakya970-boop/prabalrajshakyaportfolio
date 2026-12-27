@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--cms-text:contactpage-meta-title-->
   <title>Contact Prabal Raj Shakya | SEO and Digital Marketing</title>
+  <!--cms-attr:contactpage-meta-description:content:identity-->
   <meta name="description" content="Send Prabal Raj Shakya a message about your SEO or digital marketing project. Replies within a day. Based in Kathmandu, Nepal.">
   <meta name="keywords" content="contact seo expert nepal, hire seo specialist kathmandu, digital marketing specialist contact">
   <link rel="canonical" href="https://www.prabalrajshakya.com.np/contact/">
@@ -281,8 +283,8 @@
     <div class="page-hero">
       <div class="wrap">
         <span class="section-label">Contact</span>
-        <h1>Let's talk about your project.</h1>
-        <p class="lead">Tell me about your site and your goals. I'll reply within a day with where I would start.</p>
+        <h1><!--cms:contactpage-h1-->Let's talk about your project.<!--cms:/contactpage-h1--></h1>
+        <p class="lead"><!--cms:contactpage-lead-->Tell me about your site and your goals. I'll reply within a day with where I would start.<!--cms:/contactpage-lead--></p>
       </div>
     </div>
 
@@ -464,14 +466,33 @@
           btn.textContent = 'Sending...';
           if (status) status.textContent = '';
 
-          fetch(contactForm.action, {
+          var formData = new FormData(contactForm);
+          var fields = { source: location.pathname };
+          formData.forEach(function (value, key) { fields[key] = value; });
+
+          // Two independent deliveries: Web3Forms emails it, /api/contact stores it
+          // for the admin inbox. The message counts as sent if either one worked.
+          var emailed = fetch(contactForm.action, {
             method: 'POST',
             headers: { Accept: 'application/json' },
-            body: new FormData(contactForm)
-          })
-            .then(function (res) { return res.json(); })
-            .then(function (data) {
-              if (!data.success) throw new Error(data.message || 'Submission failed');
+            body: formData
+          }).then(function (res) { return res.json(); }).then(function (d) { return !!d.success; }).catch(function () { return false; });
+          function store(retriesLeft) {
+            function retry() {
+              if (!retriesLeft) return false;
+              return new Promise(function (resolve) { setTimeout(resolve, 1500); }).then(function () { return store(retriesLeft - 1); });
+            }
+            return fetch('/api/contact', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(fields)
+            }).then(function (res) { return res.status >= 500 && res.status !== 503 ? retry() : res.ok; }, retry);
+          }
+          var stored = store(2);
+
+          Promise.all([emailed, stored])
+            .then(function (results) {
+              if (!results[0] && !results[1]) throw new Error('Submission failed');
               try { localStorage.setItem('contactLastSent', String(Date.now())); } catch (err) {}
               btn.textContent = 'Message Sent';
               if (status) {

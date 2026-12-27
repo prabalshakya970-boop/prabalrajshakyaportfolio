@@ -1,4 +1,4 @@
-const { SITE_ORIGIN } = require('./_posts');
+const { SITE_ORIGIN, absoluteUrl } = require('./_posts');
 const { resolveLinks } = require('./_links');
 
 function escapeHtml(s) {
@@ -60,8 +60,8 @@ function buildSchema(post, url, coverUrl, bodyHtml) {
   const images = [coverUrl].concat(
     (String(bodyHtml).match(/<img[^>]+src="([^"]+)"/g) || [])
       .map((m) => (m.match(/src="([^"]+)"/) || [])[1])
-      .filter((u) => u && /^\//.test(u))
-      .map((u) => SITE_ORIGIN + u)
+      .filter((u) => u && /^(\/|https?:\/\/)/i.test(u))
+      .map(absoluteUrl)
   );
   const words = stripTags(bodyHtml).split(' ').filter(Boolean).length;
   const graph = [
@@ -85,13 +85,15 @@ function buildSchema(post, url, coverUrl, bodyHtml) {
       datePublished: post.publishDate || '',
       dateModified: post.updatedAt || post.publishDate || '',
       mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-      articleSection: post.category || 'Blog',
+      articleSection: post.kind === 'case-study' ? 'Case Study' : post.category || 'Blog',
       keywords: (post.tags || []).join(', '),
       wordCount: words,
       ...(Array.isArray(post.sources) && post.sources.length ? { citation: post.sources.map((x) => x.u) } : {}),
       inLanguage: 'en',
       ...(post.kind === 'case-study'
-        ? { about: { '@type': 'Organization', name: 'GSA Contract Services', url: 'https://gsa-cs.com' } }
+        ? post.clientName
+          ? { about: { '@type': 'Organization', name: post.clientName, ...(post.clientUrl ? { url: post.clientUrl } : {}) } }
+          : {}
         : { isPartOf: { '@type': 'Blog', name: 'Prabal Raj Shakya — Blog', url: SITE_ORIGIN + '/blog/' } }),
     },
     {
@@ -125,7 +127,7 @@ function renderPostPage(post, allPosts) {
   const bodyHtml = resolveLinks(post.body, allPosts || []);
   const isCase = post.kind === 'case-study';
   const url = isCase ? `${SITE_ORIGIN}/case-studies/${post.slug}/` : `${SITE_ORIGIN}/blog/${post.slug}/`;
-  const coverUrl = post.coverImage ? `${SITE_ORIGIN}${post.coverImage}` : `${SITE_ORIGIN}/favicon.png`;
+  const coverUrl = post.coverImage ? absoluteUrl(post.coverImage) : `${SITE_ORIGIN}/favicon.png`;
   const metaTitle = post.metaTitle || post.title;
   const metaDescription = post.metaDescription || post.excerpt || '';
   const tagsHtml = (post.tags || [])
@@ -211,6 +213,7 @@ ${buildSchema(post, url, coverUrl, bodyHtml)}
     article.prose li { margin-bottom: 8px; }
     article.prose a { color: var(--accent); font-weight: 700; }
     article.prose strong { color: var(--ink); }
+    article.prose blockquote { margin: 24px 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--accent); color: var(--muted); }
     article.prose pre { background: #0f172a; color: #e2e8f0; padding: 18px; border-radius: 12px; overflow-x: auto; font-size: 13px; }
     article.prose code { background: var(--surface); padding: 2px 6px; border-radius: 5px; font-size: 13px; }
     article.prose pre code { background: transparent; padding: 0; }
@@ -432,7 +435,7 @@ ${buildSchema(post, url, coverUrl, bodyHtml)}
 
       fetch('../../content/posts-index.json').then(function (r) { return r.json(); }).then(function (posts) {
         var current = ${JSON.stringify(post.slug)};
-        var category = ${JSON.stringify(post.category || '')};
+        var category = ${JSON.stringify(isCase ? 'Case Study' : post.category || '')};
         var tags = ${JSON.stringify(post.tags || [])};
         var related = posts.filter(function (p) {
           if (p.slug === current) return false;

@@ -1,7 +1,8 @@
 const { isAuthenticated } = require('./_auth');
 const { getFile, putFile } = require('./_github');
 const { FIELDS, fieldsByFile } = require('./_manifest');
-const { applyFields } = require('./_markers');
+const { applyFields, extractFields } = require('./_markers');
+const { usesSupabase, saveSiteContent } = require('./_store');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
@@ -32,6 +33,7 @@ module.exports = async (req, res) => {
   try {
     const byFile = fieldsByFile();
     const updatedFiles = [];
+    const previous = {};
     for (const [path, fields] of Object.entries(byFile)) {
       const relevantIds = fields.map((f) => f.id).filter((id) => id in submitted);
       if (relevantIds.length === 0) continue;
@@ -39,6 +41,10 @@ module.exports = async (req, res) => {
       const { content, sha } = await getFile(path);
       const fieldValues = {};
       for (const id of relevantIds) fieldValues[id] = submitted[id];
+      const current = extractFields(content, fields);
+      for (const f of fields) {
+        if (f.id in submitted && f.id in current) previous[f.id] = { value: current[f.id], label: `${f.page}: ${f.label}` };
+      }
       const nextContent = applyFields(content, fieldValues);
 
       if (nextContent !== content) {
@@ -46,7 +52,15 @@ module.exports = async (req, res) => {
         updatedFiles.push(path);
       }
     }
-    res.status(200).json({ ok: true, updatedFiles });
+    // The page file is what visitors get and what /admin reads back, so it is
+    // written first. A failed Supabase copy is reported, not treated as a lost edit.
+    let warning;
+    try {
+      if (await usesSupabase()) await saveSiteContent(submitted, previous);
+    } catch (err) {
+      warning = `Saved to the site, but not copied to Supabase: ${err.message}`;
+    }
+    res.status(200).json({ ok: true, updatedFiles, warning });
   } catch (err) {
     res.status(500).json({ error: err.message || 'Failed to save content.' });
   }

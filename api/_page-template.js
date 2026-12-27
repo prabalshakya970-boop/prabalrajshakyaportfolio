@@ -77,6 +77,13 @@ function renderStandalonePage(page) {
     article.prose h3 { color: var(--ink); font-size: 19px; font-weight: 800; margin: 28px 0 10px; }
     article.prose ul, article.prose ol { margin: 0 0 20px; padding-left: 22px; }
     article.prose li { margin-bottom: 8px; }
+    article.prose blockquote { margin: 24px 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--accent); color: var(--muted); }
+    article.prose figure { margin: 28px 0; }
+    article.prose img { max-width: 100%; height: auto; border-radius: 14px; }
+    article.prose figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    article.prose .table-wrap { overflow-x: auto; margin: 24px 0; }
+    article.prose table { width: 100%; border-collapse: collapse; }
+    article.prose th, article.prose td { padding: 10px 12px; border: 1px solid var(--hairline); text-align: left; }
     article.prose a { color: var(--accent); font-weight: 700; }
     article.prose strong { color: var(--ink); }
     .cta-banner { border-radius: 28px; background: #1c2a6b; padding: 44px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin: 40px 0 64px; }

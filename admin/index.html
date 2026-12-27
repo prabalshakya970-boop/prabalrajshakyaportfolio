@@ -82,6 +82,7 @@
   .sidebar button.active { background: var(--accent); color: #fff; }
   .main { flex: 1; min-width: 0; padding: 28px 32px 96px; }
   .main-inner { max-width: 760px; }
+  .main-inner:has(.editor-grid) { max-width: 1320px; }
 
   .group { background: var(--canvas); border: 1px solid var(--hairline); border-radius: 16px; padding: 24px; margin-bottom: 18px; }
   .group h2 { font-size: 14px; margin: 0 0 18px; color: var(--navy); letter-spacing: -0.01em; }
@@ -181,7 +182,7 @@
   .posts-empty { text-align: center; color: var(--muted); padding: 40px 0; font-size: 14px; }
 
   .editor-back { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 700; font-size: 13px; margin-bottom: 18px; background: none; }
-  .editor-grid { display: grid; grid-template-columns: 1fr 260px; gap: 20px; align-items: start; }
+  .editor-grid { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: start; }
   .editor-side .group { margin-bottom: 18px; }
   .slug-preview { font-size: 12px; color: var(--muted); margin-top: 8px; }
   .slug-preview code { background: var(--surface); padding: 2px 6px; border-radius: 5px; }
@@ -232,14 +233,66 @@
   .message-meta { font-size: 12px; color: var(--muted); margin-bottom: 12px; overflow-wrap: anywhere; }
   .message-meta a { color: var(--accent); }
   .message-text { font-size: 14px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 14px; }
-  .richtext-toolbar { position: sticky; top: 0; z-index: 2; background: var(--canvas); padding: 6px 0; }
+  .richtext-toolbar { position: sticky; top: var(--bar-height, 0px); z-index: 2; background: var(--canvas); padding: 8px 0; border-bottom: 1px solid var(--hairline); }
+  .richtext-box.large { font-size: 15.5px; padding: 20px 24px; }
+  .writing-full { position: fixed; inset: 0; z-index: 15; margin: 0; border: 0; border-radius: 0; overflow: auto; background: var(--canvas); padding: 14px max(20px, calc(50% - 480px)) 80px; }
+  .writing-full .richtext-toolbar { top: -14px; }
+  .writing-full .richtext-box.large, .writing-full .html-box { min-height: calc(100vh - 190px); }
+  body:has(.writing-full) { overflow: hidden; }
+  .update-notice { position: fixed; right: 20px; bottom: 20px; z-index: 25; display: flex; align-items: center; gap: 14px; max-width: 420px; padding: 14px 18px; border-radius: 14px; background: var(--navy); color: #fff; font-size: 13px; box-shadow: 0 14px 30px rgba(0,0,0,.25); }
   .richtext-box img { max-width: 100%; height: auto; border-radius: 8px; }
   .richtext-box figure { margin: 16px 0; }
   .richtext-box figcaption { font-size: 12px; color: var(--muted); }
   .richtext-box blockquote { margin: 16px 0; padding-left: 14px; border-left: 3px solid var(--accent); color: var(--muted); }
   .richtext-box table { width: 100%; border-collapse: collapse; margin: 12px 0; }
   .richtext-box th, .richtext-box td { border: 1px solid var(--hairline); padding: 8px; text-align: left; }
-  .richtext-box .faq-item, .richtext-box .takeaways, .richtext-box .cta-box { border: 1px dashed var(--hairline); border-radius: 10px; padding: 8px 14px; margin: 12px 0; }
+  /* Designed boxes look the way they do on the site. The name tag is only shown here. */
+  :is(.richtext-box, .block-sample) .takeaways { background: #f7f8fb; border: 1px solid #e5e7eb; border-radius: 18px; padding: 22px 24px; margin: 30px 0 22px; }
+  :is(.richtext-box, .block-sample) .takeaways h2 { margin: 0 0 12px; font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: #1c2a6b; }
+  :is(.richtext-box, .block-sample) .takeaways ul { margin: 0; padding-left: 20px; }
+  :is(.richtext-box, .block-sample) .experience-note { background: #dbeafe; border-left: 4px solid #2563eb; border-radius: 12px; padding: 16px 20px; margin: 30px 0 22px; }
+  :is(.richtext-box, .block-sample) .cta-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; background: #0f172a; color: #cbd5e1; border-radius: 18px; padding: 24px 26px; margin: 30px 0 22px; }
+  :is(.richtext-box, .block-sample) .cta-text { flex: 1 1 280px; }
+  :is(.richtext-box, .block-sample) .cta-text strong { display: block; color: #fff; font-size: 18px; line-height: 1.3; margin-bottom: 6px; }
+  :is(.richtext-box, .block-sample) .cta-text p { margin: 0; color: #cbd5e1; font-size: 14.5px; }
+  :is(.richtext-box, .block-sample) .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  :is(.richtext-box, .block-sample) .cta-actions a { border: 2px solid #fff; border-radius: 10px; padding: 9px 18px; background: #fff; color: #0f172a; font-size: 14px; font-weight: 700; text-decoration: none; }
+  :is(.richtext-box, .block-sample) .cta-actions a.cta-btn-ghost { background: none; color: #fff; border-color: rgba(255,255,255,.4); }
+  :is(.richtext-box, .block-sample) .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 30px 0 22px; }
+  :is(.richtext-box, .block-sample) .stat-card { background: #0f172a; border-radius: 16px; padding: 18px 20px; }
+  :is(.richtext-box, .block-sample) .stat-card b { display: block; color: #fff; font-size: 30px; line-height: 1.1; font-weight: 800; }
+  :is(.richtext-box, .block-sample) .stat-card span { display: block; margin-top: 8px; color: #cbd5e1; font-size: 13px; line-height: 1.5; }
+  :is(.richtext-box, .block-sample) .faq-item { border: 1px dashed #cbd5e1; border-radius: 12px; padding: 14px 18px; margin: 30px 0 22px; }
+  :is(.richtext-box, .block-sample) .faq-item h3 { margin: 0 0 6px; }
+  .with-blocks :is(.takeaways, .experience-note, .cta-box, .stat-grid, .faq-item, .table-wrap, .author-box, figure) { position: relative; }
+  .with-blocks :is(.table-wrap, figure) { margin-top: 30px; }
+  .with-blocks :is(.takeaways, .experience-note, .cta-box, .stat-grid, .faq-item, .table-wrap, .author-box, figure)::before {
+    position: absolute; top: -20px; left: 0; font-size: 10.5px; line-height: 16px; font-weight: 700; letter-spacing: .04em; color: var(--muted); white-space: nowrap; content: "Box";
+  }
+  .with-blocks .takeaways::before { content: "KEY TAKEAWAYS BOX"; }
+  .with-blocks .experience-note::before { content: "HIGHLIGHTED NOTE"; }
+  .with-blocks .cta-box::before { content: "CALL TO ACTION"; }
+  .with-blocks .stat-grid::before { content: "NUMBER CARDS"; }
+  .with-blocks .faq-item::before { content: "QUESTION & ANSWER"; }
+  .with-blocks .table-wrap::before { content: "TABLE"; }
+  .with-blocks figure::before { content: "IMAGE"; }
+  .with-blocks .author-box::before { content: "AUTHOR BOX"; }
+  .block-row { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 34px; }
+  .richtext-toolbar .block-row .add-block { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .block-row .block-name { font-size: 12px; color: var(--muted); margin: 0 4px; }
+  .richtext-toolbar .block-row .danger { color: #dc2626; }
+  .block-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-top: 14px; }
+  .block-choice { display: flex; flex-direction: column; text-align: left; border: 1px solid var(--hairline); border-radius: 12px; background: var(--canvas); padding: 12px; }
+  .block-choice:hover { border-color: var(--accent); }
+  .block-choice strong { font-size: 13.5px; color: var(--navy); }
+  .block-choice > span { font-size: 12px; font-weight: 400; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+  .block-sample { zoom: .5; height: 210px; overflow: hidden; pointer-events: none; margin-bottom: 14px; font-size: 15px; font-weight: 400; line-height: 1.6; color: var(--ink); }
+  .block-sample > * { margin: 0 !important; }
+  .block-sample table { width: 100%; border-collapse: collapse; }
+  .block-sample th, .block-sample td { border: 1px solid #cbd5e1; padding: 12px; text-align: left; }
+  .block-sample .sample-image { height: 200px; border-radius: 16px; background: linear-gradient(135deg, #dbeafe, #93c5fd); }
+  .modal-card .richtext-toolbar { position: static; border: 0; }
+  .modal-card .richtext-box { min-height: 90px; }
   .counter { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
   .counter.over { color: #b45309; font-weight: 700; }
   .hint { font-size: 12px; color: var(--muted); line-height: 1.6; margin: 8px 0 0; }
@@ -266,7 +319,10 @@
     .sidebar hr { display: none; }
     .sidebar button { width: auto; white-space: nowrap; margin: 0 4px 0 0; }
     .main { padding: 18px 14px 80px; }
-    .editor-grid { grid-template-columns: 1fr; }
+    .editor-grid { grid-template-columns: minmax(0, 1fr); }
+    .richtext-box.large { padding: 14px; }
+    .richtext-toolbar { max-height: 35vh; overflow-y: auto; }
+    .richtext-toolbar:has(.rt-menu) { overflow: visible; max-height: none; }
   }
 </style>
 </head>
@@ -888,6 +944,31 @@
     if (!hasUnsavedChanges()) { proceed(); return; }
     confirmModal('Discard unsaved changes?', 'You have edits on this screen that have not been saved.', proceed, 'Discard');
   }
+  // The writing tools stick below the top bar, whose height depends on the screen.
+  new ResizeObserver(function (entries) {
+    document.documentElement.style.setProperty('--bar-height', entries[0].target.offsetHeight + 'px');
+  }).observe(document.querySelector('.bar'));
+
+  // A tab left open keeps running the old admin after an update, so say so.
+  var adminVersion = null;
+  function checkVersion() {
+    if (document.hidden || document.querySelector('.update-notice')) return;
+    fetch('/admin/', { method: 'HEAD', cache: 'no-store' }).then(function (res) {
+      var version = res.ok && res.headers.get('etag');
+      if (!version) return;
+      if (adminVersion && version !== adminVersion) {
+        var notice = el('div', 'update-notice', 'The admin has been updated. Save your work, then reload to get the new version.');
+        var reload = el('button', 'btn-primary', 'Reload');
+        reload.addEventListener('click', function () { location.reload(); });
+        notice.appendChild(reload);
+        document.body.appendChild(notice);
+      }
+      adminVersion = adminVersion || version;
+    }).catch(function () {}); // offline: try again next time
+  }
+  checkVersion();
+  document.addEventListener('visibilitychange', checkVersion);
+
   window.addEventListener('beforeunload', function (e) {
     if (hasUnsavedChanges()) { e.preventDefault(); e.returnValue = ''; }
   });
@@ -910,7 +991,10 @@
     card.appendChild(el('h3', '', title));
     overlay.appendChild(card);
     function close() { document.removeEventListener('keydown', onKey); overlay.remove(); }
-    function onKey(e) { if (e.key === 'Escape') close(); }
+    function onKey(e) {
+      var open = document.querySelectorAll('.modal-overlay');
+      if (e.key === 'Escape' && open[open.length - 1] === overlay) close();
+    }
     document.addEventListener('keydown', onKey);
     document.body.appendChild(overlay);
     return {
@@ -1085,6 +1169,205 @@
     actions.appendChild(cancel);
     modal.card.appendChild(actions);
     tools.querySelector('button:not(:disabled)').focus();
+  }
+
+  // ---- Designed boxes ----
+  // Each one is added and edited in a form with its own fields. read() turns the
+  // box in the text into field values and build() turns them back into HTML.
+  // Parts a form has no field for are kept, so editing never loses content.
+
+  function firstChildIs(node, tag) {
+    var first = node.firstChild;
+    while (first && first.nodeType === 3 && !first.nodeValue.trim()) first = first.nextSibling;
+    return first && first.nodeName === tag ? first : null;
+  }
+  function htmlWithout(node, part) {
+    var copy = node.cloneNode(true);
+    if (part) firstChildIs(copy, part.nodeName).remove();
+    return copy.innerHTML.trim();
+  }
+  function textOf(node) { return node ? node.textContent.trim() : ''; }
+  // Browsers write new lines as <div>; the site uses paragraphs, and a <div>
+  // inside a question would hide it from the FAQ data for Google.
+  function tidyRich(html) {
+    var holder = el('div');
+    holder.innerHTML = html.replace(/<(\/?)div\b[^>]*>/gi, '<$1p>');
+    Array.prototype.forEach.call(holder.querySelectorAll('p, li'), function (n) { if (!n.textContent.trim() && !n.querySelector('img')) n.remove(); });
+    return holder.innerHTML.trim();
+  }
+  function hasText(html) { var d = el('div'); d.innerHTML = html; return !!d.textContent.trim(); }
+  // The first line typed into an empty box has no paragraph of its own yet.
+  function asParagraphs(html) {
+    var holder = el('div');
+    holder.innerHTML = html;
+    var line = null;
+    Array.prototype.slice.call(holder.childNodes).forEach(function (n) {
+      if (/^(P|UL|OL|H\d|TABLE|BLOCKQUOTE|FIGURE|HR|DIV)$/.test(n.nodeName)) { line = null; return; }
+      if (!line && n.nodeType === 3 && !n.nodeValue.trim()) return;
+      if (!line) holder.insertBefore(line = el('p'), n);
+      line.appendChild(n);
+    });
+    return holder.innerHTML;
+  }
+  function asList(html) {
+    if (/<li\b/i.test(html)) return html;
+    return '<ul>' + asParagraphs(html).replace(/<(\/?)p\b[^>]*>/gi, '<$1li>') + '</ul>';
+  }
+
+  var BLOCKS = [
+    {
+      selector: '.takeaways', name: 'Key takeaways', about: 'A short list of the main points, usually at the top.',
+      sample: '<div class="takeaways"><h2>Key Takeaways</h2><ul><li><strong>First point:</strong> what to remember.</li><li><strong>Second point:</strong> what to do.</li></ul></div>',
+      fields: [
+        { key: 'title', label: 'Heading', value: 'Key Takeaways', required: true },
+        { key: 'points', label: 'Points (press Enter for the next point)', rich: true, value: '<ul><li><br></li></ul>', required: true },
+      ],
+      read: function (n) { var h = firstChildIs(n, 'H2'); return { title: textOf(h), points: htmlWithout(n, h) }; },
+      build: function (v) { return '<div class="takeaways"><h2>' + escapeHtml(v.title) + '</h2>' + asList(v.points) + '</div>'; },
+    },
+    {
+      selector: '.experience-note', name: 'Highlighted note', about: 'A blue box for your own experience, a tip or a warning.',
+      sample: '<div class="experience-note"><strong>From my own work:</strong> something you learned by doing it yourself.</div>',
+      fields: [
+        { key: 'lead', label: 'Bold start', value: 'From my own work:' },
+        { key: 'text', label: 'Text', rich: true, required: true },
+      ],
+      read: function (n) { var s = firstChildIs(n, 'STRONG'); return { lead: textOf(s), text: htmlWithout(n, s) }; },
+      build: function (v) {
+        var single = v.text.match(/^<p>((?:(?!<p\b)[\s\S])*)<\/p>$/i);
+        return '<div class="experience-note">' + (v.lead ? '<strong>' + escapeHtml(v.lead) + '</strong> ' : '') + (single ? single[1] : v.text) + '</div>';
+      },
+    },
+    {
+      selector: '.cta-box', name: 'Call to action', about: 'A dark box with buttons that invites readers to contact you.',
+      sample: '<div class="cta-box"><div class="cta-text"><strong>Want help with this?</strong><p>Tell me about your site.</p></div><div class="cta-actions"><a class="cta-btn">Contact me</a></div></div>',
+      fields: [
+        { key: 'title', label: 'Heading', required: true },
+        { key: 'text', label: 'Text', rich: true },
+        { key: 'button', label: 'Main button text', value: 'Contact me', required: true },
+        { key: 'link', label: 'Main button link', value: '/contact/', link: true, required: true },
+        { key: 'button2', label: 'Second button text (optional)' },
+        { key: 'link2', label: 'Second button link', link: true },
+      ],
+      check: function (v) { return !v.button2 !== !v.link2 ? 'The second button needs both a text and a link.' : ''; },
+      read: function (n) {
+        var text = n.querySelector('.cta-text') || el('div'), title = firstChildIs(text, 'STRONG');
+        var a = n.querySelector('a.cta-btn'), b = n.querySelector('a.cta-btn-ghost');
+        return { title: textOf(title), text: htmlWithout(text, title), button: textOf(a), link: a ? a.getAttribute('href') : '', button2: textOf(b), link2: b ? b.getAttribute('href') : '' };
+      },
+      build: function (v) {
+        function button(cls, text, link) { return '<a class="' + cls + '" href="' + escapeAttrValue(link) + '">' + escapeHtml(text) + '</a>'; }
+        return '<div class="cta-box"><div class="cta-text"><strong>' + escapeHtml(v.title) + '</strong>' + (v.text ? asParagraphs(v.text) : '') + '</div><div class="cta-actions">' +
+          button('cta-btn', v.button, v.link) + (v.button2 ? button('cta-btn-ghost', v.button2, v.link2) : '') + '</div></div>';
+      },
+    },
+    {
+      selector: '.faq-item', name: 'Question & answer', about: 'One FAQ. In blog posts it is also given to Google as FAQ data.',
+      sample: '<div class="faq-item"><h3>How long does it take?</h3><p>A clear, short answer.</p></div>',
+      fields: [
+        { key: 'q', label: 'Question', required: true },
+        { key: 'a', label: 'Answer', rich: true, required: true },
+      ],
+      read: function (n) { var h = firstChildIs(n, 'H3'); return { q: textOf(h), a: htmlWithout(n, h) }; },
+      build: function (v) { return '<div class="faq-item"><h3>' + escapeHtml(v.q) + '</h3>' + asParagraphs(v.a) + '</div>'; },
+    },
+    {
+      selector: '.stat-grid', name: 'Number cards', about: 'Big numbers with a short explanation, for results.',
+      sample: '<div class="stat-grid"><div class="stat-card"><b>8x</b><span>search clicks</span></div><div class="stat-card"><b>25+</b><span>AI mentions</span></div></div>',
+      fields: [{ key: 'cards', label: 'Cards', list: [{ key: 'n', label: 'Number, for example 8x' }, { key: 't', label: 'What it means' }], add: '+ Add Card', max: 8, required: true }],
+      read: function (n) {
+        return { cards: Array.prototype.map.call(n.querySelectorAll('.stat-card'), function (c) { return { n: textOf(c.querySelector('b')), t: textOf(c.querySelector('span')) }; }) };
+      },
+      build: function (v) {
+        return '<div class="stat-grid">' + v.cards.map(function (c) { return '<div class="stat-card"><b>' + escapeHtml(c.n) + '</b><span>' + escapeHtml(c.t) + '</span></div>'; }).join('') + '</div>';
+      },
+    },
+    { selector: '.table-wrap', name: 'Table', about: 'Rows and columns, with an optional heading row.', sample: '<table><tr><th>Plan</th><th>Price</th></tr><tr><td>Basic</td><td>100</td></tr></table>' },
+    {
+      selector: 'figure', name: 'Image', about: 'A picture with an optional caption.', sample: '<div class="sample-image"></div>',
+      fields: [{ key: 'alt', label: 'Image description (for Google and screen readers)', required: true }, { key: 'caption', label: 'Caption (optional)' }],
+      read: function (n) { var i = n.querySelector('img'); return { alt: i ? i.alt : '', caption: textOf(n.querySelector('figcaption')) }; },
+      // Changed in place, so the picture and any links in an untouched caption stay.
+      update: function (n, v) {
+        var img = n.querySelector('img'), caption = n.querySelector('figcaption');
+        if (img) img.alt = v.alt;
+        if (v.caption === textOf(caption)) return;
+        if (caption) caption.remove();
+        if (v.caption) n.appendChild(el('figcaption', '', v.caption));
+      },
+    },
+    { selector: '.author-box', name: 'Author box' },
+  ];
+
+  function blockForm(type, values, onOk) {
+    var modal = openModal((values ? 'Edit: ' : 'Add: ') + type.name, true);
+    if (!document.getElementById('site-links')) modal.card.appendChild(linkSuggestions());
+    var getters = {};
+    type.fields.forEach(function (f) {
+      var value = values ? values[f.key] : f.value || '';
+      if (f.rich || f.list) {
+        var wrap = el('div', 'field');
+        wrap.appendChild(el('label', '', f.label));
+        modal.card.appendChild(wrap);
+        if (f.rich) {
+          var box = buildRichText(wrap, value, false);
+          box.setAttribute('aria-label', f.label);
+          getters[f.key] = function () { return tidyRich(box.innerHTML); };
+        } else {
+          var items = value || [{}, {}].map(function () { return { n: '', t: '' }; });
+          buildRepeater(wrap, items, f.list, f.add, f.max);
+          getters[f.key] = function () { return items.filter(function (i) { return i.n.trim() || i.t.trim(); }); };
+        }
+        return;
+      }
+      var input = modalField(modal, f.label, value);
+      if (f.link) { input.setAttribute('list', 'site-links'); input.placeholder = '/contact/ or https://example.com'; }
+      getters[f.key] = function () { return input.value.trim(); };
+    });
+    var error = el('p', 'error');
+    modal.card.appendChild(error);
+    modal.addActions(values ? 'Update' : 'Add to post', function () {
+      var v = {};
+      var problem = '';
+      type.fields.forEach(function (f) {
+        v[f.key] = getters[f.key]();
+        var empty = f.rich ? !hasText(v[f.key]) : !v[f.key].length;
+        if (problem) return;
+        if (f.required && empty) problem = 'Please fill in: ' + f.label.replace(/ \(.*/, '') + '.';
+        else if (f.link && !empty && !isSafeLink(v[f.key])) problem = f.label + ': use a full address such as https://example.com, or a page on this site such as /contact/.';
+        if (f.rich && empty) v[f.key] = '';
+      });
+      problem = problem || (type.check ? type.check(v) : '');
+      if (problem) { error.textContent = problem; return; }
+      modal.close();
+      onOk(v);
+    });
+    var first = modal.card.querySelector('input, [contenteditable]');
+    if (first) first.focus();
+  }
+
+  function blockPicker(blocks, onPick) {
+    var modal = openModal('Add a block', true);
+    modal.card.appendChild(el('p', 'hint', 'It goes in below the place where your cursor is.'));
+    var choices = el('div', 'block-choices');
+    blocks.filter(function (b) { return b.sample; }).forEach(function (type) {
+      var choice = el('button', 'block-choice');
+      var sample = el('div', 'block-sample');
+      sample.setAttribute('aria-hidden', 'true');
+      sample.innerHTML = type.sample;
+      choice.appendChild(sample);
+      choice.appendChild(el('strong', '', type.name));
+      choice.appendChild(el('span', '', type.about));
+      choice.addEventListener('click', function () { modal.close(); onPick(type); });
+      choices.appendChild(choice);
+    });
+    modal.card.appendChild(choices);
+    var actions = el('div', 'modal-actions');
+    var cancel = el('button', 'modal-cancel', 'Cancel');
+    cancel.addEventListener('click', modal.close);
+    actions.appendChild(cancel);
+    modal.card.appendChild(actions);
+    choices.firstChild.focus();
   }
 
   // Upload a new image or reuse one from the library.
@@ -1330,7 +1613,7 @@
     renderList();
   }
 
-  function buildRichText(wrap, initialHtml, expanded) {
+  function buildRichText(wrap, initialHtml, expanded, withBlocks) {
     var toolbar = document.createElement('div');
     toolbar.className = 'richtext-toolbar';
 
@@ -1379,12 +1662,19 @@
     // a paragraph, so whole blocks go in after the current top-level block.
     function insertBlock(range, html) {
       var current = range && range.startContainer;
-      while (current && current !== box && current.parentNode !== box) current = current.parentNode;
+      // The hand-built article keeps its text in sections, so stay inside the section.
+      var from = current && (current.nodeType === 1 ? current : current.parentNode).closest('.post-section');
+      var sections = box.querySelectorAll('.post-section');
+      var parent = from && box.contains(from) ? from : !range && sections.length ? sections[sections.length - 1] : box;
+      while (current && current !== parent && current.parentNode !== parent) current = current.parentNode;
       var holder = el('div');
-      holder.innerHTML = html + '<p><br></p>';
+      holder.innerHTML = html;
       var block = holder.firstChild;
-      var before = current && current !== box ? current.nextSibling : null;
-      while (holder.firstChild) box.insertBefore(holder.firstChild, before);
+      var before = current && current !== parent ? current.nextSibling : null;
+      // Somewhere to keep typing, unless there is already text below.
+      var next = before && (before.nodeType === 1 ? before : before.nextElementSibling);
+      if (!next || !/^(P|H2|H3|H4)$/.test(next.tagName)) holder.insertAdjacentHTML('beforeend', '<p><br></p>');
+      while (holder.firstChild) parent.insertBefore(holder.firstChild, before);
       block.scrollIntoView({ block: 'nearest' });
       box.dispatchEvent(new Event('input', { bubbles: true }));
     }
@@ -1471,6 +1761,98 @@
       });
       addAction('Line', 'Insert a dividing line', function (range) { insertBlock(range, '<hr>'); });
     }
+    // The row for designed boxes: add one, or change the one the cursor is in.
+    // It waits for `box`, which is created after the toolbar.
+    var blockRow = null;
+    function buildBlockTools() {
+      var current = null;
+      // The hand-built article has its own FAQ design.
+      var blocks = BLOCKS.filter(function (b) { return withBlocks !== 'article' || b.selector !== '.faq-item'; });
+      var selector = blocks.map(function (b) { return b.selector; }).join(', ');
+      blockRow = el('div', 'block-row');
+      function tool(label, title, className, action) {
+        var b = el('button', className, label);
+        b.title = title;
+        b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+        b.addEventListener('click', action);
+        blockRow.appendChild(b);
+        return b;
+      }
+      function changed() { box.dispatchEvent(new Event('input', { bubbles: true })); }
+      function typeOf(node) { return blocks.filter(function (b) { return node.matches(b.selector); })[0]; }
+      function fromHtml(html) { var d = el('div'); d.innerHTML = html; return d.firstChild; }
+
+      tool('+ Add block', 'Key takeaways, highlighted note, call to action and more', 'add-block', function () {
+        withSelection(function (range) {
+          blockPicker(blocks, function (type) {
+            if (type.selector === '.table-wrap') tableModal(function (html) { insertBlock(range, html); });
+            else if (type.selector === 'figure') insertImage(range);
+            else blockForm(type, null, function (v) { insertBlock(range, type.build(v)); });
+          });
+        });
+      });
+      var name = blockRow.appendChild(el('span', 'block-name'));
+      var edit = tool('Edit', 'Edit this box in a form', '', function () {
+        var node = current, type = typeOf(node);
+        if (type.selector === '.table-wrap') {
+          var at = window.getSelection().anchorNode;
+          var cell = at && (at.nodeType === 1 ? at : at.parentNode).closest('td, th');
+          tableEditModal(cell && node.contains(cell) ? cell : node.querySelector('td, th'), function () { select(null); changed(); });
+          return;
+        }
+        blockForm(type, type.read(node), function (v) {
+          if (type.update) type.update(node, v);
+          else { var fresh = fromHtml(type.build(v)); node.replaceWith(fresh); window.getSelection().collapse(fresh, 0); select(fresh); }
+          changed();
+        });
+      });
+      function move(down) {
+        var other = down ? current.nextElementSibling : current.previousElementSibling;
+        if (!other) return;
+        // Moving the neighbour keeps the cursor, and so the selection, in this box.
+        if (down) current.before(other); else current.after(other);
+        current.scrollIntoView({ block: 'nearest' });
+        changed();
+      }
+      var tools = [
+        edit,
+        tool('↑', 'Move this box up', '', function () { move(false); }),
+        tool('↓', 'Move this box down', '', function () { move(true); }),
+        tool('Delete', 'Delete this box', 'danger', function () {
+          var node = current;
+          confirmModal('Delete this box?', 'The "' + typeOf(node).name + '" box and its text will be removed from the post.', function () { node.remove(); select(null); changed(); });
+        }),
+      ];
+      function select(node) {
+        current = node;
+        var type = node && typeOf(node);
+        name.textContent = type ? 'Selected: ' + type.name : 'Click a box in the text to edit, move or delete it.';
+        tools.forEach(function (b) { b.classList.toggle('hidden', !node || (b === edit && type.selector !== '.table-wrap' && !type.fields)); });
+        outline(node);
+      }
+      // A separate style rule marks the box, so nothing is added to the saved text.
+      var marker = document.createElement('style');
+      blockRow.appendChild(marker);
+      function outline(node) {
+        var path = [];
+        for (var n = node; n && n !== box; n = n.parentNode) path.unshift('> :nth-child(' + (Array.prototype.indexOf.call(n.parentNode.children, n) + 1) + ')');
+        marker.textContent = node ? '.with-blocks ' + path.join(' ') + ' { outline: 2px solid #2563eb; outline-offset: 3px; }' : '';
+      }
+      // The outermost box around `node`.
+      function around(node) {
+        var found = null;
+        for (var n = node; n && n !== box; n = n.parentNode) if (n.nodeType === 1 && n.matches(selector)) found = n;
+        return found;
+      }
+      blockRow.follow = function () {
+        var s = window.getSelection();
+        if (s.anchorNode && box.contains(s.anchorNode)) select(around(s.anchorNode));
+      };
+      blockRow.refresh = function () { select(current && box.contains(current) ? current : null); };
+      blockRow.pick = function (target) { select(around(target)); };
+      toolbar.appendChild(blockRow);
+      select(null);
+    }
     function addAction(label, title, action) {
       var b = el('button', '', label);
       b.title = title;
@@ -1487,19 +1869,20 @@
     });
     addAction('Unlink', 'Remove the link', function (_range, run) { run('unlink'); });
     if (expanded) {
-      addAction('Image', 'Insert an image', function (range) {
+      var insertImage = function (range) {
         imageModal(function (img) {
           insertBlock(range, '<figure><img src="' + escapeAttrValue(img.url) + '" alt="' + escapeAttrValue(img.alt) + '" width="' + img.width + '" height="' + img.height +
             '" loading="lazy" decoding="async">' + (img.caption ? '<figcaption>' + escapeHtml(img.caption) + '</figcaption>' : '') + '</figure>');
         });
-      });
+      };
+      addAction('Image', 'Insert an image', insertImage);
       addAction('Table', 'Insert a table, or change the one the cursor is in', function (range) {
         var node = range && range.startContainer;
         var cell = node && (node.nodeType === 1 ? node : node.parentNode).closest('td, th');
         if (cell && box.contains(cell)) tableEditModal(cell, function () { box.dispatchEvent(new Event('input', { bubbles: true })); });
         else tableModal(function (html) { insertBlock(range, html); });
       });
-      addAction('FAQ', 'Insert a question and answer (adds FAQ data for Google in blog posts)', function (range) {
+      if (!withBlocks) addAction('FAQ', 'Insert a question and answer (adds FAQ data for Google in blog posts)', function (range) {
         insertBlock(range, '<div class="faq-item"><h3>Question?</h3><p>Answer.</p></div>');
       });
     }
@@ -1507,12 +1890,22 @@
     addAction('↶', 'Undo', function (_range, run) { run('undo'); });
     addAction('↷', 'Redo', function (_range, run) { run('redo'); });
     wrap.appendChild(toolbar);
+    if (withBlocks) buildBlockTools();
 
     var box = document.createElement('div');
-    box.className = 'richtext-box' + (expanded ? ' large' : '');
+    box.className = 'richtext-box' + (expanded ? ' large' : '') + (withBlocks ? ' with-blocks' : '');
     box.contentEditable = 'true';
     box.innerHTML = initialHtml || '';
     wrap.appendChild(box);
+
+    if (blockRow) {
+      document.addEventListener('selectionchange', function follow() {
+        if (box.isConnected) blockRow.follow();
+        else document.removeEventListener('selectionchange', follow);
+      });
+      box.addEventListener('click', function (e) { blockRow.pick(e.target); }); // pictures do not hold the cursor
+      box.addEventListener('input', function () { blockRow.refresh(); });
+    }
 
     box.addEventListener('paste', function (e) {
       var html = e.clipboardData && e.clipboardData.getData('text/html');
@@ -1531,10 +1924,24 @@
         htmlBox.classList.toggle('hidden', !showHtml);
         box.classList.toggle('hidden', showHtml);
         htmlBtn.textContent = showHtml ? 'Visual' : 'HTML';
+        if (blockRow) blockRow.classList.toggle('hidden', showHtml);
       });
       htmlBox.addEventListener('input', function () { box.innerHTML = htmlBox.value; });
       toolbar.appendChild(htmlBtn);
       wrap.appendChild(htmlBox);
+
+      var fullBtn = el('button', '', 'Full screen');
+      fullBtn.title = 'Write on the whole screen (Esc to leave)';
+      fullBtn.addEventListener('click', function () {
+        var on = wrap.classList.toggle('writing-full');
+        fullBtn.textContent = on ? 'Exit full screen' : 'Full screen';
+        if (!on) wrap.scrollIntoView({ block: 'nearest' });
+      });
+      wrap.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && wrap.classList.contains('writing-full')) fullBtn.click();
+      });
+      toolbar.appendChild(fullBtn);
+      if (blockRow) toolbar.appendChild(blockRow); // last row
     }
 
     box.addEventListener('focus', function () {
@@ -1564,7 +1971,7 @@
       var rtLabel = document.createElement('label');
       rtLabel.textContent = f.label;
       wrap.appendChild(rtLabel);
-      var box = buildRichText(wrap, data.values[f.id] || '', f.type === 'richtext-full');
+      var box = buildRichText(wrap, data.values[f.id] || '', f.type === 'richtext-full', f.type === 'richtext-full' && 'article');
       controllers[f.id] = { getValue: function () { return box.innerHTML; } };
 
     } else if (f.type === 'repeater-steps') {
@@ -2099,7 +2506,7 @@
     groups(main, cfg.intro);
     var bodyGroup = group(main);
     bodyGroup.appendChild(el('label', '', 'Content'));
-    var bodyBox = buildRichText(bodyGroup, state.body, true);
+    var bodyBox = buildRichText(bodyGroup, state.body, true, true);
     groups(main, cfg.main);
     if (cfg.sources) {
       var sourcesGroup = group(main, 'Sources');

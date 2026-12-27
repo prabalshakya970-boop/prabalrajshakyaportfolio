@@ -1,4 +1,5 @@
 const { SITE_ORIGIN } = require('./_posts');
+const { BLOCK_STYLES } = require('./_block-styles');
 
 function escapeHtml(s) {
   return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -91,6 +92,7 @@ function renderStandalonePage(page) {
     article.prose th, article.prose td { padding: 10px 12px; border: 1px solid var(--hairline); text-align: left; }
     article.prose a { color: var(--accent); font-weight: 700; }
     article.prose strong { color: var(--ink); }
+${BLOCK_STYLES}
     .cta-banner { border-radius: 28px; background: #1c2a6b; padding: 44px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin: 40px 0 64px; }
     .cta-banner h3 { color: #fff; font-size: clamp(20px, 3vw, 26px); max-width: 460px; margin: 0; }
     .cta-banner p { color: #c7d2fe; margin-top: 8px; max-width: 420px; font-size: 14px; }

@@ -5,6 +5,7 @@ const { isAuthenticated } = require('./_auth');
 const { putFile, deleteFile, getSha } = require('./_github');
 const { loadAllPosts, saveAllPosts, slugify, estimateReadTime, faqFromBody, cleanSources } = require('./_posts');
 const { renderPostPage } = require('./_post-template');
+const { withSiteChrome } = require('./_chrome');
 const { regenerateDerivedFiles } = require('./_regenerate');
 const { rerenderDependents } = require('./_relink');
 
@@ -101,7 +102,7 @@ async function handleSave(req, res) {
   if (status === 'published') {
     const pagePath = `blog/${slug}/index.html`;
     const pageSha = await getSha(pagePath);
-    await putFile(pagePath, renderPostPage(nextPost, posts), pageSha || undefined, `Publish post page: ${nextPost.title}`);
+    await putFile(pagePath, await withSiteChrome(renderPostPage(nextPost, posts)), pageSha || undefined, `Publish post page: ${nextPost.title}`);
   }
 
   const wasLive = existing && existing.status === 'published';
@@ -187,7 +188,7 @@ async function handleBulk(req, res) {
     for (const p of affected) {
       const pagePath = `blog/${p.slug}/index.html`;
       const pageSha = await getSha(pagePath);
-      await putFile(pagePath, renderPostPage(p, posts), pageSha || undefined, `Publish post page: ${p.title}`);
+      await putFile(pagePath, await withSiteChrome(renderPostPage(p, posts)), pageSha || undefined, `Publish post page: ${p.title}`);
     }
   }
 

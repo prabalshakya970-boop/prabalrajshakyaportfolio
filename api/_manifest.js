@@ -3,8 +3,10 @@
 // `page` groups fields into the admin's page navigation; `group` is the sub-section within a page.
 // type is a UI hint: text = single line, textarea = multi line, richtext = Bold/Italic box,
 // richtext-full = Bold/Italic/Headings/Lists box, repeater-steps/repeater-faq/repeater-cards/
-// repeater-checklist/repeater-skills/repeater-tools/repeater-experience/repeater-achievements
+// repeater-checklist/repeater-skills/repeater-tools/repeater-logos/repeater-experience/repeater-achievements
 // = add/remove/reorder card lists.
+// `alsoIn` lists other files that show the same content and are updated with it.
+// `everywhere` means every page of the site shows it (see _chrome.js).
 const FIELDS = [
   { id: 'meta-title', label: 'Page Title (SEO)', type: 'text', file: 'index.html', page: 'Homepage', group: 'SEO' },
   { id: 'meta-description', label: 'Meta Description (SEO)', type: 'textarea', file: 'index.html', page: 'Homepage', group: 'SEO' },
@@ -14,6 +16,7 @@ const FIELDS = [
 
   { id: 'trust-heading', label: 'Section Heading', type: 'text', file: 'index.html', page: 'Homepage', group: 'Trusted By' },
   { id: 'trust-subtext', label: 'Section Subtext', type: 'textarea', file: 'index.html', page: 'Homepage', group: 'Trusted By' },
+  { id: 'trust-logos', label: 'Logos (also shown on the SEO landing page)', type: 'repeater-logos', file: 'index.html', alsoIn: ['best-seo-expert-in-nepal/index.html'], page: 'Homepage', group: 'Trusted By' },
 
   { id: 'about-heading', label: 'Section Heading', type: 'text', file: 'index.html', page: 'Homepage', group: 'About' },
   { id: 'about-body', label: 'Body', type: 'richtext', file: 'index.html', page: 'Homepage', group: 'About' },
@@ -39,10 +42,20 @@ const FIELDS = [
   { id: 'contact-cta-heading', label: 'Banner Heading', type: 'text', file: 'index.html', page: 'Homepage', group: 'Contact' },
   { id: 'contact-cta-subtext', label: 'Banner Subtext', type: 'textarea', file: 'index.html', page: 'Homepage', group: 'Contact' },
   { id: 'contact-lead', label: 'Section Intro', type: 'textarea', file: 'index.html', page: 'Homepage', group: 'Contact' },
-  { id: 'contact-email', label: 'Contact Email (updates every place it appears, including the footer)', type: 'text', file: 'index.html', page: 'Homepage', group: 'Contact' },
-  { id: 'contact-phone', label: 'Contact Phone — format: +977 9848853606 (updates tel:, WhatsApp and display text)', type: 'text', file: 'index.html', page: 'Homepage', group: 'Contact' },
 
-  { id: 'footer-heading', label: 'Footer Heading', type: 'text', file: 'index.html', page: 'Homepage', group: 'Footer' },
+
+  { id: 'nav-logo', label: 'Logo (optional)', type: 'site-logo', file: 'index.html', everywhere: true, page: 'Header & Footer', group: 'Header' },
+  { id: 'nav-menu', label: 'Menu', type: 'site-menu', file: 'index.html', everywhere: true, page: 'Header & Footer', group: 'Header' },
+  { id: 'nav-button', label: 'Button on the right', type: 'site-button', file: 'index.html', everywhere: true, page: 'Header & Footer', group: 'Header' },
+  { id: 'footer-eyebrow', label: 'Small heading', type: 'text', file: 'index.html', everywhere: true, page: 'Header & Footer', group: 'Footer' },
+  { id: 'footer-heading', label: 'Main heading', type: 'text', file: 'index.html', everywhere: true, page: 'Header & Footer', group: 'Footer' },
+  { id: 'footer-button', label: 'Button', type: 'footer-button', file: 'index.html', everywhere: true, page: 'Header & Footer', group: 'Footer' },
+  { id: 'footer-email-label', label: 'Text above the email address', type: 'text', file: 'index.html', everywhere: true, page: 'Header & Footer', group: 'Footer' },
+  { id: 'footer-columns', label: 'Link columns', type: 'footer-columns', file: 'index.html', everywhere: true, page: 'Header & Footer', group: 'Footer' },
+  { id: 'footer-social', label: 'Social icons', type: 'footer-social', file: 'index.html', everywhere: true, page: 'Header & Footer', group: 'Footer' },
+  { id: 'footer-copyright', label: 'Copyright line', type: 'text', file: 'index.html', everywhere: true, page: 'Header & Footer', group: 'Footer' },
+  { id: 'contact-email', label: 'Contact email (updated everywhere it appears; form messages still go to the address set in Web3Forms)', type: 'text', file: 'index.html', everywhere: true, page: 'Header & Footer', group: 'Contact details' },
+  { id: 'contact-phone', label: 'Contact phone, e.g. +977 9848853606 (also used for WhatsApp)', type: 'text', file: 'index.html', everywhere: true, page: 'Header & Footer', group: 'Contact details' },
 
   { id: 'seo-meta-title', label: 'Page Title (SEO)', type: 'text', file: 'best-seo-expert-in-nepal/index.html', page: 'SEO Landing Page', group: 'SEO' },
   { id: 'seo-meta-description', label: 'Meta Description (SEO)', type: 'textarea', file: 'best-seo-expert-in-nepal/index.html', page: 'SEO Landing Page', group: 'SEO' },

@@ -6,6 +6,7 @@
 const { putFile, getSha } = require('../_github');
 const { loadAllPosts, saveAllPosts } = require('../_posts');
 const { renderPostPage } = require('../_post-template');
+const { withSiteChrome } = require('../_chrome');
 const { regenerateDerivedFiles } = require('../_regenerate');
 const { rerenderDependents } = require('../_relink');
 const { recordScheduleRun, usesSupabase } = require('../_store');
@@ -27,7 +28,7 @@ async function publishDue() {
   for (const p of due) {
     const pagePath = `blog/${p.slug}/index.html`;
     const pageSha = await getSha(pagePath);
-    await putFile(pagePath, renderPostPage(p, posts), pageSha || undefined, `Publish post page: ${p.title}`);
+    await putFile(pagePath, await withSiteChrome(renderPostPage(p, posts)), pageSha || undefined, `Publish post page: ${p.title}`);
   }
 
   // Earlier posts that mention a post published just now get their link added.

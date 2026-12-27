@@ -6,6 +6,7 @@ const { putFile, deleteFile, getSha } = require('./_github');
 const { slugify } = require('./_posts');
 const { loadAllPages, saveAllPages, RESERVED_SLUGS } = require('./_pages');
 const { renderStandalonePage } = require('./_page-template');
+const { withSiteChrome } = require('./_chrome');
 const { regenerateDerivedFiles } = require('./_regenerate');
 
 async function handleList(req, res) {
@@ -92,7 +93,7 @@ async function handleSave(req, res) {
   if (status === 'published') {
     const pagePath = `${slug}/index.html`;
     const pageSha = await getSha(pagePath);
-    await putFile(pagePath, renderStandalonePage(nextPage), pageSha || undefined, `Publish page: ${nextPage.title}`);
+    await putFile(pagePath, await withSiteChrome(renderStandalonePage(nextPage)), pageSha || undefined, `Publish page: ${nextPage.title}`);
   }
 
   if (existing && existing.status === 'published' && status === 'draft') await removePage(nextPage);

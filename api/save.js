@@ -1,8 +1,11 @@
 const { isAuthenticated } = require('./_auth');
-const { getFile, putFile } = require('./_github');
-const { FIELDS, fieldsByFile } = require('./_manifest');
+const { getFile, putFile, getHead, listFiles, commitFiles } = require('./_github');
+const { FIELDS } = require('./_manifest');
 const { applyFields, extractFields } = require('./_markers');
 const { usesSupabase, saveSiteContent } = require('./_store');
+const { applyShared, sharedValues, globalizeLinks } = require('./_chrome');
+
+const isPage = (path) => /(^|\/)index\.html$/.test(path) && !path.startsWith('admin/');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
@@ -30,33 +33,53 @@ module.exports = async (req, res) => {
     return;
   }
 
+  if ('contact-email' in submitted && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(submitted['contact-email'])) {
+    res.status(400).json({ error: 'Please enter a valid contact email.' });
+    return;
+  }
+  if ('contact-phone' in submitted && submitted['contact-phone'].replace(/\D/g, '').length < 7) {
+    res.status(400).json({ error: 'Please enter a valid contact phone number.' });
+    return;
+  }
+
   try {
-    const byFile = fieldsByFile();
-    const updatedFiles = [];
+    const fields = FIELDS.filter((f) => f.id in submitted);
+    const shared = {};
+    for (const f of fields.filter((x) => x.everywhere)) shared[f.id] = globalizeLinks(submitted[f.id]);
+    const changesEveryPage = Object.keys(shared).length > 0;
+
+    // Everything is read from one commit, so the pages cannot change halfway.
+    const head = await getHead();
+    const paths = new Set(fields.flatMap((f) => [f.file, ...(f.alsoIn || [])]));
+    if (changesEveryPage) (await listFiles(head)).forEach((f) => { if (isPage(f.path) || f.path === 'llms.txt') paths.add(f.path); });
+    const files = await Promise.all([...paths].map(async (path) => ({ path, ...(await getFile(path, head)) })));
+    const oldContact = changesEveryPage ? sharedValues(files.find((f) => f.path === 'index.html').content) : {};
+
     const previous = {};
-    for (const [path, fields] of Object.entries(byFile)) {
-      const relevantIds = fields.map((f) => f.id).filter((id) => id in submitted);
-      if (relevantIds.length === 0) continue;
+    const saved = {};
+    const changedFiles = [];
+    for (const { path, content, sha } of files) {
+      const own = {};
+      for (const f of fields) if (!f.everywhere && (f.file === path || (f.alsoIn || []).includes(path))) own[f.id] = submitted[f.id];
+      let next = applyFields(content, own);
+      if (changesEveryPage) next = applyShared(next, shared, oldContact);
 
-      const { content, sha } = await getFile(path);
-      const fieldValues = {};
-      for (const id of relevantIds) fieldValues[id] = submitted[id];
-      const current = extractFields(content, fields);
-      for (const f of fields) {
-        if (f.id in submitted && f.id in current) previous[f.id] = { value: current[f.id], label: `${f.page}: ${f.label}` };
-      }
-      const nextContent = applyFields(content, fieldValues);
-
-      if (nextContent !== content) {
-        await putFile(path, nextContent, sha, `Update content via CMS: ${relevantIds.join(', ')}`);
-        updatedFiles.push(path);
-      }
+      const primary = fields.filter((f) => f.file === path);
+      const before = extractFields(content, primary);
+      for (const f of primary) if (f.id in before) previous[f.id] = { value: before[f.id], label: `${f.page}: ${f.label}` };
+      Object.assign(saved, extractFields(next, primary));
+      if (next !== content) changedFiles.push({ path, content: next, sha });
     }
+    const message = `Update content via CMS: ${Object.keys(submitted).join(', ')}`;
+    if (changedFiles.length === 1) await putFile(changedFiles[0].path, changedFiles[0].content, changedFiles[0].sha, message);
+    else if (changedFiles.length) await commitFiles(head, changedFiles, message);
+    const updatedFiles = changedFiles.map((f) => f.path);
+
     // The page file is what visitors get and what /admin reads back, so it is
     // written first. A failed Supabase copy is reported, not treated as a lost edit.
     let warning;
     try {
-      if (await usesSupabase()) await saveSiteContent(submitted, previous);
+      if (await usesSupabase()) await saveSiteContent(saved, previous);
     } catch (err) {
       warning = `Saved to the site, but not copied to Supabase: ${err.message}`;
     }

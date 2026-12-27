@@ -1,5 +1,6 @@
 const { putFile, getSha } = require('./_github');
 const { renderPostPage } = require('./_post-template');
+const { withSiteChrome } = require('./_chrome');
 const { dependentsOf } = require('./_links');
 
 // Re-render the static pages of already-published posts that mention any of the
@@ -11,7 +12,7 @@ async function rerenderDependents(changedSlugs, posts, skipSlugs) {
   for (const p of targets) {
     const pagePath = `blog/${p.slug}/index.html`;
     const pageSha = await getSha(pagePath);
-    await putFile(pagePath, renderPostPage(p, posts), pageSha || undefined, `Update internal links: ${p.title}`);
+    await putFile(pagePath, await withSiteChrome(renderPostPage(p, posts)), pageSha || undefined, `Update internal links: ${p.title}`);
   }
   return targets.length;
 }

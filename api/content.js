@@ -34,7 +34,7 @@ module.exports = async (req, res) => {
       webp: !!webp,
       url: `${SITE_ORIGIN}/${path}?t=${Date.now()}`,
     }));
-    res.status(200).json({ values, fields, imageFields, siteOrigin: SITE_ORIGIN, rawFiles });
+    res.status(200).json({ values, fields, imageFields, rawFiles });
   } catch (err) {
     res.status(500).json({ error: err.message || 'Failed to load content.' });
   }

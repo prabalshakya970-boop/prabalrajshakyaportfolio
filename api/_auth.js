@@ -1,7 +1,7 @@
 const crypto = require('crypto');
 
 const COOKIE_NAME = 'cms_session';
-const SESSION_TTL_SECONDS = 7 * 24 * 60 * 60; // 7 days
+const SESSION_TTL_SECONDS = 24 * 60 * 60; // 1 day
 
 function base64UrlEncode(buf) {
   return buf.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -13,8 +13,10 @@ function base64UrlDecode(str) {
   return Buffer.from(str, 'base64');
 }
 
+// The password is part of the key, so changing it signs out every device.
 function sign(payload, secret) {
-  return crypto.createHmac('sha256', secret).update(payload).digest('hex');
+  const key = crypto.createHmac('sha256', secret).update(`session:${process.env.CMS_ADMIN_PASSWORD || ''}`).digest();
+  return crypto.createHmac('sha256', key).update(payload).digest('hex');
 }
 
 function timingSafeEqualStr(a, b) {
@@ -44,12 +46,19 @@ function parseCookies(header) {
     if (idx === -1) return;
     const key = part.slice(0, idx).trim();
     const val = part.slice(idx + 1).trim();
-    out[key] = decodeURIComponent(val);
+    try {
+      out[key] = decodeURIComponent(val);
+    } catch {
+      // a malformed cookie is ignored
+    }
   });
   return out;
 }
 
 function isAuthenticated(req, secret) {
+  // Browsers say where a request started. Changes may only come from the admin itself.
+  const from = req.headers['sec-fetch-site'];
+  if (req.method !== 'GET' && from && from !== 'same-origin') return false;
   const cookies = parseCookies(req.headers.cookie || '');
   const token = cookies[COOKIE_NAME];
   if (!token) return false;

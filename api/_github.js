@@ -9,9 +9,9 @@ function config() {
   return { token, owner, name, branch };
 }
 
-async function getFile(path) {
+async function getFile(path, ref) {
   const { token, owner, name, branch } = config();
-  const url = `https://api.github.com/repos/${owner}/${name}/contents/${encodeURI(path)}?ref=${encodeURIComponent(branch)}`;
+  const url = `https://api.github.com/repos/${owner}/${name}/contents/${encodeURI(path)}?ref=${encodeURIComponent(ref || branch)}`;
   const res = await fetch(url, {
     headers: {
       Authorization: `Bearer ${token}`,
@@ -125,27 +125,43 @@ async function checkAccess() {
   return Number.isNaN(expires.getTime()) ? null : expires.toISOString();
 }
 
-async function getJson(path) {
+async function getJson(path, method, body) {
   const { token, owner, name } = config();
   const res = await fetch(`https://api.github.com/repos/${owner}/${name}/git/${path}`, {
+    method,
+    body: body && JSON.stringify(body),
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28',
     },
   });
-  if (!res.ok) throw new Error(`GitHub GET ${path} failed: ${res.status}`);
+  if (!res.ok) throw new Error(`GitHub ${method || 'GET'} ${path} failed: ${res.status}`);
   return res.json();
 }
 
 // Every file on the branch as { path, sha, size }.
-async function listFiles() {
-  const { tree } = await getJson(`trees/${encodeURIComponent(config().branch)}?recursive=1`);
+async function listFiles(ref) {
+  const { tree } = await getJson(`trees/${encodeURIComponent(ref || config().branch)}?recursive=1`);
   return tree.filter((f) => f.type === 'blob');
+}
+
+const getHead = async () => (await getJson(`ref/heads/${encodeURIComponent(config().branch)}`)).object.sha;
+
+// Saves several files as one commit, so the site redeploys once. `head` is the commit
+// the files were read from: if anything was saved since, GitHub refuses the update.
+async function commitFiles(head, files, message) {
+  const base = await getJson(`commits/${head}`);
+  const tree = await getJson('trees', 'POST', {
+    base_tree: base.tree.sha,
+    tree: files.map(({ path, content }) => ({ path, content, mode: '100644', type: 'blob' })),
+  });
+  const commit = await getJson('commits', 'POST', { message, tree: tree.sha, parents: [head] });
+  await getJson(`refs/heads/${encodeURIComponent(config().branch)}`, 'PATCH', { sha: commit.sha, force: false });
 }
 
 async function getBlob(sha) {
   return Buffer.from((await getJson(`blobs/${sha}`)).content, 'base64');
 }
 
-module.exports = { listFiles, getBlob, checkAccess, getFile, putFile, deleteFile, getSha };
+module.exports = { getHead, commitFiles, listFiles, getBlob, checkAccess, getFile, putFile, deleteFile, getSha };

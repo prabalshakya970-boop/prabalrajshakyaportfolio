@@ -8,6 +8,7 @@ const { getState, load, importFromGithub, listRevisions, getRevision, getSchedul
 const { storeImage, listMedia, deleteMedia } = require('./_media');
 const { renderPostPage } = require('./_post-template');
 const { renderStandalonePage } = require('./_page-template');
+const { withSiteChrome } = require('./_chrome');
 const db = require('./_supabase');
 
 const MESSAGES_PER_PAGE = 200;
@@ -67,7 +68,7 @@ async function handlePreview(req, res) {
     const { items: posts } = await load('posts');
     html = renderPostPage(kind === 'caseStudy' ? { ...draft, kind: 'case-study' } : draft, posts);
   }
-  res.status(200).json({ html });
+  res.status(200).json({ html: await withSiteChrome(html) });
 }
 
 async function handleExport(req, res) {

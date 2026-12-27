@@ -4,6 +4,7 @@ const { putFile, deleteFile, getSha } = require('./_github');
 const { slugify, estimateReadTime, loadAllPosts } = require('./_posts');
 const { loadAllCaseStudies, saveAllCaseStudies } = require('./_case-studies');
 const { renderPostPage } = require('./_post-template');
+const { withSiteChrome } = require('./_chrome');
 const { regenerateDerivedFiles } = require('./_regenerate');
 
 const pagePathFor = (slug) => `case-studies/${slug}/index.html`;
@@ -83,7 +84,7 @@ async function handleSave(req, res) {
   if (status === 'published') {
     const { posts } = await loadAllPosts();
     const sha = await getSha(pagePathFor(slug));
-    await putFile(pagePathFor(slug), renderPostPage({ ...next, kind: 'case-study' }, posts), sha || undefined, `Publish case study: ${next.title}`);
+    await putFile(pagePathFor(slug), await withSiteChrome(renderPostPage({ ...next, kind: 'case-study' }, posts)), sha || undefined, `Publish case study: ${next.title}`);
   } else if (wasLive) {
     await removePage(slug, next.title);
   }
